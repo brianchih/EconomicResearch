@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>計量經濟學專題｜7分鐘正式簡報與口語報告優化指南</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --primary: #1e3a8a;
+      --primary-light: #eff6ff;
+      --accent: #0f766e;
+      --accent-light: #f0fdfa;
+      --warn: #b45309;
+      --warn-light: #fffbeb;
+      --danger: #b91c1c;
+      --danger-light: #fef2f2;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", "PingFang TC", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 60px;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      padding: 44px 24px 38px;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.18);
+    }
+
+    header .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+    }
+
+    header h1 {
+      font-size: 1.9rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      letter-spacing: 0.5px;
+    }
+
+    header p {
+      max-width: 760px;
+      margin: 0 auto;
+      color: #cbd5e1;
+      font-size: 0.98rem;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Global Rules Section */
+    .rules-section {
+      margin-top: -22px;
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 26px 28px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .rules-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+    }
+
+    .rule-box {
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+      padding: 14px 16px;
+      border-radius: 8px;
+    }
+
+    .rule-box.time { border-left-color: #2563eb; }
+    .rule-box.team { border-left-color: #0d9488; }
+    .rule-box.slide { border-left-color: #d97706; }
+    .rule-box.logic { border-left-color: #dc2626; }
+
+    .rule-box h3 {
+      font-size: 0.96rem;
+      margin-bottom: 6px;
+      color: #0f172a;
+    }
+
+    .rule-box p {
+      font-size: 0.88rem;
+      color: #475569;
+    }
+
+    /* Timeline Bar */
+    .timeline-card {
+      margin-top: 22px;
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 22px 28px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .timeline-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .timeline-header h2 {
+      font-size: 1.1rem;
+      color: #0f172a;
+    }
+
+    .timeline-bar {
+      display: flex;
+      width: 100%;
+      border-radius: 10px;
+      overflow: hidden;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #fff;
+      text-align: center;
+    }
+
+    .t-seg {
+      padding: 12px 6px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border-right: 1px solid rgba(255,255,255,0.25);
+    }
+    .t-seg:last-child { border-right: none; }
+    .t-1 { width: 14%; background: #1e40af; }
+    .t-2 { width: 21%; background: #2563eb; }
+    .t-3 { width: 43%; background: #0f766e; }
+    .t-4 { width: 22%; background: #047857; }
+
+    .t-seg span {
+      font-size: 0.75rem;
+      font-weight: 400;
+      opacity: 0.92;
+      margin-top: 2px;
+    }
+
+    /* Filter Navigation */
+    .filter-bar {
+      margin: 28px 0 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .filter-btn {
+      border: 1px solid #cbd5e1;
+      background: var(--surface);
+      color: #334155;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 2px 8px rgba(30, 58, 138, 0.25);
+    }
+
+    .filter-btn.highlight-own {
+      border-color: #0f766e;
+      color: #0f766e;
+    }
+
+    .filter-btn.highlight-own.active {
+      background: #0f766e;
+      color: #ffffff;
+      border-color: #0f766e;
+    }
+
+    /* Group Cards */
+    .group-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      margin-bottom: 26px;
+      overflow: hidden;
+      transition: transform 0.15s ease;
+    }
+
+    .group-card.featured {
+      border: 2px solid #0f766e;
+    }
+
+    .card-top {
+      padding: 20px 26px;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .group-card.featured .card-top {
+      background: var(--accent-light);
+    }
+
+    .group-tag {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+
+    .group-card.featured .group-tag {
+      background: var(--accent);
+    }
+
+    .card-top h3 {
+      font-size: 1.22rem;
+      color: #0f172a;
+    }
+
+    .status-pill {
+      font-size: 0.82rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-weight: 600;
+      background: var(--warn-light);
+      color: var(--warn);
+      border: 1px solid #fde68a;
+    }
+
+    .status-pill.good {
+      background: var(--accent-light);
+      color: var(--accent);
+      border-color: #99f6e4;
+    }
+
+    .status-pill.urgent {
+      background: var(--danger-light);
+      color: var(--danger);
+      border-color: #fecaca;
+    }
+
+    .card-body {
+      padding: 24px 26px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 820px) {
+      .card-body {
+        grid-template-columns: 1fr;
+      }
+      .t-seg { font-size: 0.72rem; padding: 10px 4px; }
+    }
+
+    .panel {
+      background: #fafafa;
+      border: 1px solid #eef2f6;
+      border-radius: 10px;
+      padding: 16px 18px;
+    }
+
+    .panel.full-span {
+      grid-column: 1 / -1;
+    }
+
+    .panel h4 {
+      font-size: 0.96rem;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #0f172a;
+    }
+
+    .panel ul {
+      padding-left: 18px;
+      font-size: 0.91rem;
+      color: #374151;
+    }
+
+    .panel li {
+      margin-bottom: 7px;
+    }
+
+    .panel li:last-child {
+      margin-bottom: 0;
+    }
+
+    .panel.critique {
+      background: #fffbeb;
+      border-color: #fef3c7;
+    }
+    .panel.critique h4 { color: #92400e; }
+
+    .panel.oral {
+      background: #eff6ff;
+      border-color: #dbeafe;
+    }
+    .panel.oral h4 { color: #1e40af; }
+
+    .panel.slides {
+      background: #f0fdfa;
+      border-color: #ccfbf1;
+    }
+    .panel.slides h4 { color: #115e59; }
+
+    .panel.qa {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+    }
+    .panel.qa h4 { color: #334155; }
+
+    .quote-script {
+      margin-top: 8px;
+      padding: 10px 14px;
+      background: #ffffff;
+      border-left: 3px solid #0f766e;
+      border-radius: 6px;
+      font-size: 0.89rem;
+      color: #1f2937;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    @media print {
+      .filter-bar { display: none; }
+      .group-card { break-inside: avoid; box-shadow: none; border: 1px solid #ccc; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="badge">書審模擬回饋 × 正式簡報升級攻略</div>
+  <h1>各小組「7 分鐘口語報告 ＋ 簡報呈現」優化指南</h1>
+  <p>整合模擬場次老師核心講評與第 11 組（本組）研究架構，協助各組從「唸書審稿」精準轉型為「高說服力視覺簡報」</p>
+</header>
+
+<div class="container">
+
+  <!-- 老師核心講評與全場鐵律 -->
+  <section class="rules-section">
+    <div class="rules-title">📌 老師於模擬場次末宣佈之「正式簡報四大鐵律」</div>
+    <div class="rules-grid">
+      <div class="rule-box time">
+        <h3>1. 嚴格控時：7 分鐘報告 ＋ 3 分鐘 Q&A</h3>
+        <p>正式 PPT 報告僅有 <strong>7 分鐘</strong>（比書審 10 分鐘更短）。未講完結論會直接被切斷，必須砍掉繁瑣步驟，直擊核心發現。</p>
+      </div>
+      <div class="rule-box team">
+        <h3>2. 全員分工：活動組現場計算發言秒數</h3>
+        <p>每位組員的講話時間都會納入評分依據。不可只派 2 人代表上台，語速偏慢的同學務必提前計時演練、精簡贅詞。</p>
+      </div>
+      <div class="rule-box slide">
+        <h3>3. 版面瘦身：字體放大、細節退入附錄</h3>
+        <p>投影幕上的表格字太小直接扣分。單根檢定（ADF）、共線性（VIF）、去均值前對照表等技術細節，一律移至 <strong>Appendix（附錄）</strong> 備查。</p>
+      </div>
+      <div class="rule-box logic">
+        <h3>4. 前後呼應：摘要、圖表與結論必須一致</h3>
+        <p>最忌諱「前面講得很順，後面卻冒出未解釋的矛盾數字」，或「有政策假設卻無政策變數」。評審會直接針對斷裂處追問。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7分鐘黃金時間軸 -->
+  <section class="timeline-card">
+    <div class="timeline-header">
+      <h2>⏱️ 7 分鐘正式 PPT 簡報黃金時間分配建議（建議投影片總數：10–12 頁）</h2>
+      <span style="font-size: 0.85rem; color: var(--muted);">平均每頁停留約 35–40 秒，每人負責 1.5–2 分鐘</span>
+    </div>
+    <div class="timeline-bar">
+      <div class="t-seg t-1">0:00–1:00 (1分)<span>動機與核心結論破題</span></div>
+      <div class="t-seg t-2">1:00–2:30 (1.5分)<span>資料設計與模型直覺</span></div>
+      <div class="t-seg t-3">2:30–5:30 (3分)<span>核心實證圖表與經濟意涵</span></div>
+      <div class="t-seg t-4">5:30–7:00 (1.5分)<span>研究限制、政策建議與呼應</span></div>
+    </div>
+  </section>
+
+  <!-- 篩選器 -->
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="filterGroup('all', this)">顯示全部小組 (7組)</button>
+    <button class="filter-btn highlight-own" onclick="filterGroup('g11', this)">⭐ 第11組（本組：中油 vs. 台塑化）</button>
+    <button class="filter-btn" onclick="filterGroup('g9', this)">第9組（成年子女同住幸福感）</button>
+    <button class="filter-btn" onclick="filterGroup('g10', this)">第10組（油價與民生物價）</button>
+    <button class="filter-btn" onclick="filterGroup('g1', this)">第1組（電商消費所得彈性）</button>
+    <button class="filter-btn" onclick="filterGroup('g8', this)">第8組（國旅住宿與出境彈性）</button>
+    <button class="filter-btn" onclick="filterGroup('g2', this)">第2組（外送專法薪資與事故）</button>
+    <button class="filter-btn" onclick="filterGroup('g4', this)">第4組（多重負債與信用風險）</button>
+  </div>
+
+  <!-- 第 11 組（本組） -->
+  <article class="group-card featured" data-group="g11">
+    <div class="card-top">
+      <div>
+        <span class="group-tag">第 11 組（本組專題）</span>
+        <h3>國際油價衝擊下之價格傳導與獲利分化：台灣中油與台塑石化比較研究</h3>
+      </div>
+      <span class="status-pill good">架構嚴謹｜重點在於「三步推理視覺化」</span>
+    </div>
+    <div class="card-body">
+      <div class="panel critique">
+        <h4>🔍 關鍵優勢與潛在盲點</h4>
+        <ul>
+          <li><strong>最大亮點：</strong>「零售牌價同步（HAC Wald 檢定無顯著差異）→ 轉向政策吸收深度與內外銷配置」的三段式推理極具說服力，且已完善撰寫 6.3 研究限制。</li>
+          <li><strong>潛在風險：</strong>若在 7 分鐘內逐一唸出多組週頻迴歸係數、事件虛擬變數（2022/2026）與各年度財報數字，容易讓聽眾迷失在細節裡，壓縮到最精彩的「獲利分化機制」說明時間。</li>
+        </ul>
+      </div>
+      <div class="panel oral">
+        <h4>🎙️ 7 分鐘口語報告與分工節奏</h4>
+        <ul>
+          <li><strong>破題（1 分鐘）：</strong>第一張投影片直接拋出核心反差——「兩家公司 95 無鉛零售價幾乎一模一樣，但中油 2022–2024 連年大虧、台塑化卻能維持獲利，差在哪？」</li>
+          <li><strong>實證主線（3 分鐘）：</strong>不要逐行唸迴歸表！用口語帶出「我們用 HAC 檢定證實兩家零售傳導斜率幾乎一致（差異不顯著），因此獲利分化不在牌價表面，而在『政策吸收』與『外銷比重』」。</li>
+          <li><strong>結尾收斂（1.5 分鐘）：</strong>主動點出「年度財報與週頻油價的跨頻率推論邊界」，展現極高的學術成熟度。</li>
+        </ul>
+      </div>
+      <div class="panel slides">
+        <h4>📊 簡報視覺與架構重組（主投影片 vs. 附錄）</h4>
+        <ul>
+          <li><strong>主投影片必放 3 張核心圖：</strong>①「三步驗證邏輯漏斗圖」；②「中油 vs. 台塑化 2016–2025 營業利益與國際油價雙軸折線圖」；③「內外銷比重對比長條圖 ＋ 平穩機制吸收機制示意圖」。</li>
+          <li><strong>迴歸表瘦身：</strong>只保留核心變數（當期/落後期原油變動、事件交互項、Wald 檢定 p 值），其餘完整報表與 6.3 四點限制細節整理為精簡圖示，完整參數表移至 <strong>Appendix</strong>。</li>
+        </ul>
+      </div>
+      <div class="panel qa">
+        <h4>🛡️ 3 分鐘 Q&A 必考題與防禦話術</h4>
+        <div class="quote-script">
+          <strong>Q1：財報是年資料、油價是週資料，怎麼直接證明是政策吸收造成虧損？</strong><br>
+          <strong>答：</strong>「謝謝老師提醒，這正是我們在研究限制中特別界定的邊界。因為公開財報缺乏逐週煉油利差與內部庫存評價，我們不將年度獲利差異宣稱為單一因果估計，而是先用週頻迴歸排除『零售定價不同』的假說，再結合中油官方揭露的未調漲吸收金額與高內銷比重，提供方向性的結構解釋。」
+        </div>
+        <div class="quote-script">
+          <strong>Q2：兩家公司內外銷統計的年份（2016–2019 vs. 2021–2025）沒有重疊，能直接比嗎？</strong><br>
+          <strong>答：</strong>「這受限於兩家公司年報與預算書的揭露口徑不同，因此我們在簡報中不作同年度點對點比較，而是作為長期營運結構的對照基準（中油約 8 成內銷受國內平穩機制約束，台塑化過半外銷則依國際行情定價）。」
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- 第 9 組 -->
+  <article class="group-card" data-group="g9">
+    <div class="card-top">
+      <div>
+        <span class="group-tag">第 9 組</span>
+        <h3>經濟能力獨立是否最幸福？個人經濟條件、成年子女與父母同住之幸福感探討</h3>
+      </div>
+      <span class="status-pill urgent">需修正：超時未講完結論 ＋ 遺漏「婚姻狀況」控制變數</span>
+    </div>
+    <div class="card-body">
+      <div class="panel critique">
+        <h4>🔍 現場診斷與老師核心講評</h4>
+        <ul>
+          <li><strong>時間失控：</strong>花太多時間逐字唸樣本篩選過程（5,412 筆刪到 4,375 筆）與敘述統計，導致時間一到被切斷，最關鍵的結論與建議沒講完。</li>
+          <li><strong>變數遺漏（老師直接點名）：</strong>樣本鎖定 29 歲以上成年人，這群人有很大比例已婚，<strong>「婚姻狀況」</strong>會劇烈改變同住型態（例如與配偶同住 vs. 與公婆/父母同住）與幸福感，必須納入迴歸控制！</li>
+        </ul>
+      </div>
+      <div class="panel oral">
+        <h4>🎙️ 7 分鐘口語報告與分工節奏</h4>
+        <ul>
+          <li><strong>砍掉唸稿式描述：</strong>樣本篩選用「1 句話＋漏斗圖」15 秒帶過，直接進入核心問題：「高收入能讓人搬出去，但搬出去真的比較幸福嗎？」</li>
+          <li><strong>核心反差敘事（重點）：</strong>把「個人月收入越高，越不會與父母同住（Logit 顯著為負）」與「控制收入後，是否同住對幸福感不顯著，真正決定幸福感的是親子關係與家庭總收入（OLS 結果）」串成一個有溫度的故事。</li>
+        </ul>
+      </div>
+      <div class="panel slides">
+        <h4>📊 簡報視覺與架構重組</h4>
+        <ul>
+          <li><strong>補跑模型（強烈建議）：</strong>在 2024 家庭動態調查中抓出「婚姻狀況（已婚/未婚/離喪）」加入 Logit 與 OLS 迴歸，並做「未婚 vs. 已婚」子樣本穩健性檢定，老師一定會加分。</li>
+          <li><strong>圖表合併：</strong>將「與父母感情好壞 × 是否同住」的幸福感交互趨勢做成一張分組長條圖（或折線圖），一眼就能看出「關係差又同住，幸福感最低」。</li>
+        </ul>
+      </div>
+      <div class="panel qa">
+        <h4>🛡️ 3 分鐘 Q&A 必考題與防禦話術</h4>
+        <div class="quote-script">
+          <strong>Q：29 歲以上很多已經結婚了，你們有把婚姻狀況放進去控制嗎？</strong><br>
+          <strong>答：</strong>「感謝老師的關鍵建議！我們在模擬後已立即從原始問卷補入『婚姻狀況』虛擬變數作為控制變數（並進一步區分已婚與未婚子樣本），在控制婚姻狀態後，個人收入對同住的負向影響，以及親子關係對幸福感的正向驅動力依然穩健成立。」
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- 第 10 組 -->
+  <article class="group-card" data-group="g10">
+    <div class="card-top">
+      <div>
+        <span class="group-tag">第 10 組</span>
+        <h3>重大國際事件衝擊下臺灣油價與民生物價之動態關聯分析（2020–2026）</h3>
+      </div>
+      <span class="status-pill urgent">需修正：僅2人上台 ＋ 表格字太小 ＋ 缺乏政策變數</span>
+    </div>
+    <div class="card-body">
+      <div class="panel critique">
+        <h4>🔍 現場診斷與老師核心講評</h4>
+        <ul>
+          <li><strong>人員與語速問題：</strong>全組僅 2 位同學上台，且語速偏慢；老師明確提醒活動組會記錄每位組員的發言秒數，缺席或講太少會直接影響成績。</li>
+          <li><strong>模型與假設脫鉤（老師直接點名）：</strong>假設五要檢驗「政府油價平穩措施的緩衝作用」，但模型裡<strong>完全沒有放入任何政策變數</strong>，無法支撐假設五。</li>
+          <li><strong>視覺瑕疵：</strong>PDF/簡報內的實證表格字體過小，放大也看不清楚。</li>
+        </ul>
+      </div>
+      <div class="panel oral">
+        <h4>🎙️ 7 分鐘口語報告與分工節奏</h4>
+        <ul>
+          <li><strong>全員分拆 4 段接力：</strong>每人負責 1 分 45 秒，將講稿寫成「口語短句」並計時演練，去除「然後、那個、就是」等贅詞，讓語速維持清晰明快。</li>
+          <li><strong>講清楚傳導差異：</strong>不要把所有小數點唸出來（如 0.3519 唸成「約 0.35 個百分點」），重點強調「汽油漲價對整體 CPI、食物類與交通類有顯著落後一期推升效果，但對外食費不顯著（反映餐飲業菜單成本與黏性）」。</li>
+        </ul>
+      </div>
+      <div class="panel slides">
+        <h4>📊 簡報視覺與架構重組</h4>
+        <ul>
+          <li><strong>補救假設五（二選一）：</strong>① <strong>最佳解：</strong>用「布蘭特原油漲幅 × 匯率」推算理論油價，與中油實際 95 牌價的差額作為「平穩機制緩衝指標」放入 VAR/VECM；② <strong>次佳解：</strong>若來不及重跑，誠實將假設五修正為「透過觀察國際油價與國內油價波動幅度之落差，進行敘述性緩衝評估」，並在研究限制中說明。</li>
+          <li><strong>表格重製：</strong>只保留變數名稱、係數、星號（*），字體至少 <strong>16pt 以上</strong>；脈衝反應圖（IRF）只放「整體 CPI、食物、交通、外食」4 張高解析度大圖。</li>
+        </ul>
+      </div>
+      <div class="panel qa">
+        <h4>🛡️ 3 分鐘 Q&A 必考題與防禦話術</h4>
+        <div class="quote-script">
+          <strong>Q：模型裡面沒有放政策變數，你們怎麼檢驗政府平穩措施的緩衝效果？</strong><br>
+          <strong>答：</strong>「謝謝老師指正！因為政府油價平穩機制（亞鄰最低價與雙平穩）並無公開逐月補貼金額序列，我們在正式報告中（若已補跑：新增了國際原油與國內牌價的傳導缺口指標來捕捉緩衝強度 / 若未重跑：已將政策緩衝調整為透過國內外油價波動率對照的間接驗證，並在研究限制中明確說明）。」
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- 第 1 組 -->
+  <article class="group-card" data-group="g1">
+    <div class="card-top">
+      <div>
+        <span class="group-tag">第 1 組</span>
+        <h3>臺灣電商市場結構與家戶線上消費之所得彈性分析（114年家庭收支調查）</h3>
+      </div>
+      <span class="status-pill">優化方向：精簡計量技術細節、強化經濟直覺與全員分工</span>
+    </div>
+    <div class="card-body">
+      <div class="panel critique">
+        <h4>🔍 現場診斷與老師核心講評</h4>
+        <ul>
+          <li><strong>講太細、抓不到精髓：</strong>一開場執行摘要已經把結果講完了，中間又花大量時間講解 White 異質變異數、去均值中心化（Mean-centering）的技術操作，反而稀釋了經濟故事。</li>
+          <li><strong>方法
