@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>計量經濟學專題｜7分鐘正式簡報與口語報告優化指南（續篇：第12、5、6組）</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --primary: #1e3a8a;
+      --primary-light: #eff6ff;
+      --accent: #0f766e;
+      --accent-light: #f0fdfa;
+      --warn: #b45309;
+      --warn-light: #fffbeb;
+      --danger: #b91c1c;
+      --danger-light: #fef2f2;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", "PingFang TC", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 60px;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      padding: 44px 24px 38px;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.18);
+    }
+
+    header .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+    }
+
+    header h1 {
+      font-size: 1.85rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      letter-spacing: 0.5px;
+    }
+
+    header p {
+      max-width: 780px;
+      margin: 0 auto;
+      color: #cbd5e1;
+      font-size: 0.98rem;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Alert Banner for Common Pitfall */
+    .rules-section {
+      margin-top: -22px;
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .rules-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--danger);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .rule-box {
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+      padding: 14px 16px;
+      border-radius: 8px;
+    }
+
+    .rule-box.t1 { border-left-color: #dc2626; }
+    .rule-box.t2 { border-left-color: #d97706; }
+    .rule-box.t3 { border-left-color: #0d9488; }
+
+    .rule-box h3 {
+      font-size: 0.96rem;
+      margin-bottom: 6px;
+      color: #0f172a;
+    }
+
+    .rule-box p {
+      font-size: 0.88rem;
+      color: #475569;
+    }
+
+    /* Filter Navigation */
+    .filter-bar {
+      margin: 26px 0 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .filter-btn {
+      border: 1px solid #cbd5e1;
+      background: var(--surface);
+      color: #334155;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 2px 8px rgba(30, 58, 138, 0.25);
+    }
+
+    /* Group Cards */
+    .group-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      margin-bottom: 26px;
+      overflow: hidden;
+    }
+
+    .card-top {
+      padding: 20px 26px;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .group-tag {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+
+    .card-top h3 {
+      font-size: 1.22rem;
+      color: #0f172a;
+    }
+
+    .status-pill {
+      font-size: 0.82rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-weight: 600;
+      background: var(--warn-light);
+      color: var(--warn);
+      border: 1px solid #fde68a;
+    }
+
+    .status-pill.urgent {
+      background: var(--danger-light);
+      color: var(--danger);
+      border-color: #fecaca;
+    }
+
+    .card-body {
+      padding: 24px 26px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 820px) {
+      .card-body {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: #fafafa;
+      border: 1px solid #eef2f6;
+      border-radius: 10px;
+      padding: 16px 18px;
+    }
+
+    .panel h4 {
+      font-size: 0.96rem;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #0f172a;
+    }
+
+    .panel ul {
+      padding-left: 18px;
+      font-size: 0.91rem;
+      color: #374151;
+    }
+
+    .panel li {
+      margin-bottom: 7px;
+    }
+
+    .panel li:last-child {
+      margin-bottom: 0;
+    }
+
+    .panel.critique {
+      background: #fffbeb;
+      border-color: #fef3c7;
+    }
+    .panel.critique h4 { color: #92400e; }
+
+    .panel.oral {
+      background: #eff6ff;
+      border-color: #dbeafe;
+    }
+    .panel.oral h4 { color: #1e40af; }
+
+    .panel.slides {
+      background: #f0fdfa;
+      border-color: #ccfbf1;
+    }
+    .panel.slides h4 { color: #115e59; }
+
+    .panel.qa {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+    }
+    .panel.qa h4 { color: #334155; }
+
+    .quote-script {
+      margin-top: 8px;
+      padding: 10px 14px;
+      background: #ffffff;
+      border-left: 3px solid #0f766e;
+      border-radius: 6px;
+      font-size: 0.89rem;
+      color: #1f2937;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    @media print {
+      .filter-bar { display: none; }
+      .group-card { break-inside: avoid; box-shadow: none; border: 1px solid #ccc; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="badge">書審模擬回饋 × 正式簡報升級攻略（下半場三組）</div>
+  <h1>第 12 組、第 5 組、第 6 組「7 分鐘口語與簡報」優化指南</h1>
+  <p>針對模擬場次中老師指出的「只報統計指標不講經濟故事」、「脫稿呈現能力」與「跨國/跨期指標解讀盲點」提供具體改進方案</p>
+</header>
+
+<div class="container">
+
+  <!-- 下半場三組共同痛點提醒 -->
+  <section class="rules-section">
+    <div class="rules-title">⚠️ 下半場三組最容易失分的「三大共同地雷」</div>
+    <div class="rules-grid">
+      <div class="rule-box t1">
+        <h3>1. 報統計數字，卻忘了講「經濟意涵」</h3>
+        <p>不能只講「R² 增加 8%」、「有三個星號」或「通過白噪音檢定」。必須用白話翻譯：<strong>「這個係數代表誰影響了誰、方向是什麼、背後代表什麼社會或經濟現象？」</strong></p>
+      </div>
+      <div class="rule-box t2">
+        <h3>2. 照稿死唸、缺乏眼神與重點提煉</h3>
+        <p>老師特別叮嚀：<strong>正式簡報不要低頭看逐字稿！</strong>投影片放關鍵圖表與大字短句，上台看著投影片「講故事」，而非唸論文段落。</p>
+      </div>
+      <div class="rule-box t3">
+        <h3>3. 跨期資料與跨國單位的邏輯防禦</h3>
+        <p>使用追蹤資料庫卻只用單一波次（第 12 組）、自建虛擬變數未說明定義（第 5 組）、跨國貨幣單位未統一標示（第 6 組），皆需在簡報中正面交代。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 篩選器 -->
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="filterGroup('all', this)">顯示全部三組 (第12、5、6組)</button>
+    <button class="filter-btn" onclick="filterGroup('g12', this)">第12組（青少年數位素養）</button>
+    <button class="filter-btn" onclick="filterGroup('g5', this)">第5組（美台利差與資金傳導）</button>
+    <button class="filter-btn" onclick="filterGroup('g6', this)">第6組（台澳物價與實質薪資）</button>
+  </div>
+
+  <!-- 第 12 組 -->
+  <article class="group-card" data-group="g12">
+    <div class="card-top">
+      <div>
+        <span class="group-tag">第 12 組</span>
+        <h3>青少年數位素養之形成：家庭背景與父母教養角色之階層迴歸分析</h3>
+      </div>
+      <span class="status-pill urgent">需修正：切勿只報 R² 增加 ＋ 須解釋「城鄉不顯著」與「未用第一波資料」</span>
+    </div>
+    <div class="card-body">
+      <div class="panel critique">
+        <h4>🔍 現場診斷與老師核心講評</h4>
+        <ul>
+          <li><strong>陷入統計指標泥淖：</strong>講結果時只說「模型一到模型四判定係數增加 8%、有三個星號」，當場被老師打斷「講那個沒意義，直接講三個假設成立是什麼意思」。</li>
+          <li><strong>亮點被埋沒：</strong>控制變數中的「城鄉差距」不顯著，這正好與 20 年前李美華（2004）的城鄉數位落差形成強烈時代對比，卻沒有放進核心結論。</li>
+          <li><strong>追蹤資料的疑問（老師直接點名）：</strong>使用中研院「台灣數位世代青少年成長歷程追蹤研究（TIGPS）」，卻只用 2024 年第二波橫斷面，未合併 2023 年第一波學習狀態或補習變數。</li>
+        </ul>
+      </div>
+      <div class="panel oral">
+        <h4>🎙️ 7 分鐘口語報告與分工節奏</h4>
+        <ul>
+          <li><strong>簡化前面 3 分鐘：</strong>樣本清理（8,905 → 8,625 筆）與敘述統計各用 15 秒帶過，把時間留給「階層迴歸的三層遞進故事」。</li>
+          <li><strong>用人話解釋三個假設：</strong>① 家庭社經地位越高，青少年數位素養越好；② 就算家庭背景相同，父母越常「一般陪伴參與」，孩子數位素養也越高；③ 最關鍵的是，父母若有「積極數位教養（引導媒體識讀、討論網路資訊）」，還能帶來<strong>額外且最強的提升效果</strong>！</li>
+          <li><strong>把「城鄉不顯著」當成壓軸亮點：</strong>強調「20 年前是城鄉硬體落差，2024 年硬體普及後，城鄉差距已消失，真正的數位落差轉移到『家庭教養品質』」。</li>
+        </ul>
+      </div>
+      <div class="panel slides">
+        <h4>📊 簡報視覺與架構重組</h4>
+        <ul>
+          <li><strong>階層迴歸階梯圖（核心頁）：</strong>用 3 個階梯方塊呈現 Model 1（家庭背景）→ Model 2（＋一般父母參與）→ Model 3（＋父母數位教養），只列出核心係數與 $\Delta R^2$，不要塞滿整頁小字表格。</li>
+          <li><strong>新增「跨時代對比框」：</strong>左邊放「2004 李美華：城鄉硬體落差顯著」，右邊放「2024 本研究：城鄉變數不顯著 $\rightarrow$ 落差轉向家庭教養」。</li>
+        </ul>
+      </div>
+      <div class="panel qa">
+        <h4>🛡️ 3 分鐘 Q&A 必考題與防禦話術</h4>
+        <div class="quote-script">
+          <strong>Q1：這是追蹤調查（TIGPS），為什麼不把 2023 第一波的學習狀況或補習資料合併進來做控制？</strong><br>
+          <strong>答：</strong>「謝謝老師指正！因為第一波問卷尚未納入『數位素養』與『數位教養』題組，我們最初為保留最大有效樣本（8,625 筆）而採用第二波橫斷面分析；我們已將『未納入第一波前期學業表現與課外補習變數可能產生的遺漏變數偏誤』明確寫入研究限制，若時間允許，我們也會在附錄補充串接第一波學業變數的穩健性檢定。」
+        </div>
+        <div class="quote-script">
+          <strong>Q2：既然「城鄉差距」不顯著這麼重要，為什麼沒放進研究假設？</strong><br>
+          <strong>答：</strong>「當初我們參考近年文獻將城鄉發展區域設為控制變數，跑出結果後才發現它從 20 年前的顯著轉為不顯著，這反而是最有政策意涵的意外發現，因此我們已在結論中將其升格為核心發現之一。」
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- 第 5 組 -->
+  <article class="group-card" data-group="g5">
+    <div class="card-top">
+      <div>
+        <span class="group-tag">第 5 組</span>
+        <h3>美台利差擴大、外資動向與匯率傳導機制之實證研究（SVAR 模型）</h3>
+      </div>
+      <span class="status-pill">架構扎實｜需大幅去技術化、補齊「自建外生變數定義」與脫稿講故事</span>
+    </div>
+    <div class="card-body">
+      <div class="panel critique">
+        <h4>🔍 現場診斷與老師核心講評</h4>
+        <ul>
+          <li><strong>計量術語過載：</strong>從符號限制（Sign Restrictions）、4,000 組旋轉矩陣、ADF 單根、AIC 選期、白噪音檢定到 Cholesky 分解一路唸到底，一般聽眾極難在 7 分鐘內吸收。</li>
+          <li><strong>自建變數黑箱（老師直接點名）：</strong>表格中的外生控制變數 $Z_1 \sim Z_6$（如地緣衝突、特定政策事件）標註「本組建構」，但簡報上完全沒寫怎麼定義與編碼。</li>
+          <li><strong>過度依賴唸稿：</strong>老師提醒「不要看稿，看著投影片上的圖表把經濟邏輯講出來，另外簡報上的巴菲特梗圖要拿掉，維持專業度」。</li>
+        </ul>
+      </div>
+      <div class="panel oral">
+        <h4>🎙️ 7 分鐘口語報告與分工節奏</h4>
+        <ul>
+          <li><strong>一句話講完研究問題（30 秒）：</strong>「新聞常說美台利差擴大、外資賣台股會讓台幣狂貶，但資金是『直接匯出』，還是先『停泊在台灣的外幣存款帳戶』再慢慢匯出？」</li>
+          <li><strong>實證發現白話三部曲（重點）：</strong>① 利差擴大後，外資賣超確實會讓台幣在<strong>第一個月內快速顯著貶值</strong>，且第二個月就消化完畢；② <strong>外幣存款全程無顯著反應</strong>，推翻了「資金先停泊外幣存款」的假說（台灣外幣存款增加主要是國內散戶自己的理財行為）；③ 變異數分解顯示，短期匯率波動主要來自「外資股市買賣超（23.6%）」，而非利差本身（4.3%）。</li>
+        </ul>
+      </div>
+      <div class="panel slides">
+        <h4>📊 簡報視覺與架構重組</h4>
+        <ul>
+          <li><strong>傳導路徑檢驗圖（取代複雜公式）：</strong>畫一條路徑圖：<code>美台利差擴大</code> $\xrightarrow{\text{弱}}$ <code>外資賣超台股</code> $\xrightarrow{\text{強（1個月內）}}$ <code>新台幣貶值</code>，並在旁邊畫一條虛線叉叉標註 <code>外幣存款（無中介效果）</code>。</li>
+          <li><strong>補上「外生變數定義小表」：</strong>清楚列出 $Z_1 \sim Z_6$ 的資料來源與 0/1 編碼期間（例如地緣衝突發生月份設為 1）；ADF、AIC、Cholesky 對照與白噪音檢定全數移至 <strong>Appendix</strong>。</li>
+        </ul>
+      </div>
+      <div class="panel qa">
+        <h4>🛡️ 3 分鐘 Q&A 必考題與防禦話術</h4>
+        <div class="quote-script">
+          <strong>Q1：你們自建的地緣衝突、政治事件虛擬變數（Z1–Z6）是怎麼定義的？會不會太主觀？</strong><br>
+          <strong>答：</strong>「我們是依據重大事件發生的當月設為 1、其餘為 0（已補列於定義表中）；更重要的是，我們有做『納入外生變數 vs. 不納入外生變數』以及『不同落後期數（2、4、6、8 期）』的穩健性比較，核心結論——也就是台幣在第一個月內貶值、外幣存款無中介效果——在所有設定下都完全一致。」
+        </div>
+        <div class="quote-script">
+          <strong>Q2：為什麼外資賣超台股後，外幣存款（M2 占比）沒有明顯增加？</strong><br>
+          <strong>答：</strong>「因為外資保管銀行帳戶的資金調度極快，賣股後多直接透過外匯市場結匯匯出，不會停留在一般銀行體系的外幣存款；而台灣近年外幣存款攀升，其實是反映國內一般民眾與企業因高利差而進行的長期資產配置。」
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- 第 6 組 -->
+  <article class="group-card" data-group="g6">
+    <div class="card-top">
+      <div>
+        <span class="group-tag">第 6 組</span>
+        <h3>消費者物價指數與薪資關係之跨國實證比較：台灣與澳洲（2015–2025）</h3>
+      </div>
+      <span class="status-pill urgent">需修正：Q&A 必考「台澳誰受通膨侵蝕較重」＋ 貨幣單位標示一致 ＋ 精簡假說唸法</span>
+    </div>
+    <div class="card-body">
+      <div class="panel critique">
+        <h4>🔍 現場診斷與老師核心講評</h4>
+        <ul>
+          <li><strong>Q&A 致命卡關（老師當場提醒）：</strong>老師問「台灣跟澳洲到底誰受通膨影響比較嚴重？是從哪個迴歸係數看出來的？」全組當場愣住答不出來。</li>
+          <li><strong>幣別與單位標示混亂：</strong>敘述統計同時出現台幣 43,842 元與澳幣（或未標註幣別/週薪月薪口徑）的數字，老師警告「評審一定會不知道你們在幹嘛」。</li>
+          <li><strong>假說唸法冗長：</strong>把虛無假設（$H_0$）與對立假設（$H_1$）一字不漏全唸一遍，老師直接糾正「一體兩面，只講對立假設就好」。</li>
+        </ul>
+      </div>
+      <div class="panel oral">
+        <h4>🎙️ 7 分鐘口語報告與分工節奏</h4>
+        <ul>
+          <li><strong>只講對立假設（省下 40 秒）：</strong>直接講兩個核心機制——① <strong>「物價侵蝕假說」</strong>（CPI 上漲是否吃掉勞工實質購買力）；② <strong>「薪資推升通膨假說」</strong>（名目加薪是否被企業轉嫁成物價上漲）。</li>
+          <li><strong>把台澳對決講清楚（最關鍵）：</strong>上台直接用對比句型：「我們用雙對數模型比出兩個國家的結構差異——在<strong>『物價侵蝕面（模型 A）』</strong>，看 CPI 對實質薪資的負向係數大小；在<strong>『成本轉嫁面（模型 B）』</strong>，澳洲名目薪資對 CPI 的正向係數比台灣大，代表澳洲企業把人事成本轉嫁給消費者的力道更強；而在<strong>『生產力回饋面』</strong>，澳洲生產力提升能有效帶動實質加薪，台灣卻出現生產力提高、固定月薪沒跟上的脫鉤現象！」</li>
+        </ul>
+      </div>
+      <div class="panel slides">
+        <h4>📊 簡報視覺與架構重組</h4>
+        <ul>
+          <li><strong>統一單位與取對數說明：</strong>敘述統計表務必明確標註「新台幣（月薪）」與「澳幣（週薪／月薪換算口徑）」，並強調「因兩國幣別與薪資水準不同，正式迴歸全面採用<strong>自然對數（或對數差分變動率）</strong>，因此估計出的係數都是<strong>無單位的百分比彈性</strong>，可直接跨國比較！」</li>
+          <li><strong>台澳雙國係數對照卡片：</strong>做一張左右並排的「台灣 vs. 澳洲 關鍵迴歸係數對比表」，用紅/綠箭頭標出「誰的 CPI 侵蝕係數負得比較深」、「誰的成本轉嫁係數比較大」。</li>
+        </ul>
+      </div>
+      <div class="panel qa">
+        <h4>🛡️ 3 分鐘 Q&A 必考題與防禦話術（務必背熟！）</h4>
+        <div class="quote-script">
+          <strong>Q1：所以通膨對台灣跟澳洲的影響，到底哪一國比較嚴重？從你們哪個模型、哪個數字看出來？</strong><br>
+          <strong>答：</strong>「這要分兩個層面從我們的模型係數來看：第一，從<strong>『實質購買力被侵蝕』</strong>來看，在模型 A 中比較兩國 CPI 對實質薪資的負向彈性係數，負值絕對值較大的國家代表每上漲 1% 物價、實質薪資縮水更嚴重（請組員務必在簡報上把這兩個係數圈起來並記住數值！）；第二，從<strong>『薪資推升通膨的惡性循環』</strong>來看，在模型 B 中澳洲名目薪資對 CPI 的正向係數顯著大於台灣，顯示澳洲更容易出現企業將加薪轉嫁至物價的成本推動型通膨。」
+        </div>
+        <div class="quote-script">
+          <strong>Q2：台灣平均薪資四萬多、澳洲數字差這麼多，幣別不同怎麼放進同一個研究比較？</strong><br>
+          <strong>答：</strong>「我們並沒有把兩國資料混在一起跑（Pooling），而是分別對台灣與澳洲各自建立時間序列迴歸，且所有變數都經過<strong>對數轉換（或成長率轉換）</strong>，所以兩邊跑出來的係數都是『百分比變動彈性』，完全不受幣別與匯率單位的影響。」
+        </div>
+      </div>
+    </div>
+  </article>
+
+</div>
+
+<script>
+  function filterGroup(groupId, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    const cards = document.querySelectorAll('.group-card');
+    cards.forEach(card => {
+      if (groupId === 'all' || card.getAttribute('data-group') === groupId) {
+        card.classList.remove('hidden');
+      } else {
+        card.classList.add('hidden');
+      }
+    });
+  }
+</script>
+
+</body>
+</html>
