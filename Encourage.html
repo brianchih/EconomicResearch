@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>頂石專題最終衝刺指南｜老師勸勉 × AI 實戰對練法 × 各組突破重點</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --navy: #0f172a;
+      --primary: #1e3a8a;
+      --primary-soft: #eff6ff;
+      --teal: #0f766e;
+      --teal-soft: #f0fdfa;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --rose: #be123c;
+      --rose-soft: #fff1f2;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", "PingFang TC", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 64px;
+    }
+
+    /* Hero Header */
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #0f766e 100%);
+      color: #ffffff;
+      padding: 48px 24px 56px;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.2);
+    }
+
+    header .eyebrow {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 5px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      letter-spacing: 0.8px;
+      margin-bottom: 14px;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      letter-spacing: 0.5px;
+    }
+
+    header p {
+      max-width: 780px;
+      margin: 0 auto;
+      color: #e2e8f0;
+      font-size: 1rem;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Section 1: Professor's Core Advice */
+    .advice-wrapper {
+      margin-top: -32px;
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 30px 32px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid #f1f5f9;
+    }
+
+    .section-heading h2 {
+      font-size: 1.32rem;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .callout-quote {
+      background: linear-gradient(to right, #fff1f2, #fffbeb);
+      border-left: 5px solid var(--rose);
+      padding: 18px 22px;
+      border-radius: 10px;
+      margin-bottom: 24px;
+    }
+
+    .callout-quote h3 {
+      color: var(--rose);
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    .callout-quote p {
+      color: #334155;
+      font-size: 0.95rem;
+    }
+
+    /* 4-Step AI Training Workflow */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .step-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      position: relative;
+    }
+
+    .step-num {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .step-card h4 {
+      font-size: 1rem;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .step-card p {
+      font-size: 0.88rem;
+      color: #475569;
+    }
+
+    /* Prompt Copy Box */
+    .prompt-box {
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 24px;
+    }
+
+    .prompt-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .prompt-header span {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #38bdf8;
+    }
+
+    .copy-btn {
+      background: #1e40af;
+      color: #fff;
+      border: 1px solid #3b82f6;
+      padding: 5px 14px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .copy-btn:hover {
+      background: #2563eb;
+    }
+
+    .prompt-text {
+      font-family: "Consolas", "Microsoft JhengHei", monospace;
+      font-size: 0.87rem;
+      color: #cbd5e1;
+      line-height: 1.6;
+      white-space: pre-line;
+    }
+
+    /* Schedule Bar */
+    .schedule-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .sched-item {
+      background: var(--teal-soft);
+      border: 1px solid #99f6e4;
+      border-radius: 10px;
+      padding: 14px 18px;
+    }
+
+    .sched-item strong {
+      display: block;
+      color: var(--teal);
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+    }
+
+    .sched-item span {
+      font-size: 0.88rem;
+      color: #1e293b;
+    }
+
+    /* Section 2: Group Breakthroughs */
+    .groups-section {
+      margin-top: 34px;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 18px 0 22px;
+    }
+
+    .filter-btn {
+      background: var(--surface);
+      border: 1px solid #cbd5e1;
+      color: #334155;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .filter-btn.own {
+      border-color: var(--teal);
+      color: var(--teal);
+    }
+
+    .filter-btn.own.active {
+      background: var(--teal);
+      color: #ffffff;
+    }
+
+    .group-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 20px;
+    }
+
+    .g-card {
+      background: var(--surface);
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .g-card.featured {
+      border: 2px solid var(--teal);
+      background: linear-gradient(to bottom, #f0fdfa 0%, #ffffff 28%);
+    }
+
+    .g-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+
+    .g-badge {
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 6px;
+    }
+
+    .g-card.featured .g-badge {
+      background: var(--teal);
+    }
+
+    .g-focus {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 1px solid #fde68a;
+    }
+
+    .g-card.featured .g-focus {
+      background: #ccfbf1;
+      color: #115e59;
+      border-color: #99f6e4;
+    }
+
+    .g-title {
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 14px;
+      line-height: 1.4;
+    }
+
+    .g-block {
+      margin-bottom: 12px;
+    }
+
+    .g-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .g-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--rose);
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .g-label.action {
+      color: var(--primary);
+    }
+
+    .g-card ul {
+      padding-left: 18px;
+      font-size: 0.89rem;
+      color: #334155;
+    }
+
+    .g-card li {
+      margin-bottom: 5px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media print {
+      .filter-bar, .copy-btn { display: none; }
+      .g-card { break-inside: avoid; box-shadow: none; border: 1px solid #cbd5e1; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">專題模擬總結 × 最後兩週衝刺指南</div>
+  <h1>成為報告真正的主角：老師勸勉與各組突破重點</h1>
+  <p>「AI 幫你們做出了很厲害的報告，但站在台上接受評審提問的主角是你們，不是 AI。」</p>
+</header>
+
+<div class="container">
+
+  <!-- 第一部分：老師核心勸勉與 AI 實戰對練法 -->
+  <section class="advice-wrapper">
+    <div class="section-heading">
+      <h2>🎯 一、老師的核心勸勉：從「照稿唸 AI 產出」轉型為「真正掌握研究」</h2>
+      <span style="font-size: 0.85rem; color: var(--muted);">適用於全體報告小組 ＆ 活動組</span>
+    </div>
+
+    <div class="callout-quote">
+      <h3>⚠️ 全場最大警訊：低頭滑手機照唸逐字稿，一被追問卻連「答案在哪一頁」都不知道</h3>
+      <p>
+        善用 AI 讓大家的書面報告水準大幅提升，這是一件好事；但如果在台上只會低頭照唸手機裡的稿子，當評審問出一個最基本的核心問題卻答不出來，<strong>評審一秒就會看穿「這份報告不是你做的，背後另有高人」</strong>。大家必須在最後這兩週把 AI 產出的知識真正內化成自己的武器，讓評審覺得「你們才是最懂這份研究的高手」。
+      </p>
+    </div>
+
+    <h3 style="font-size: 1.05rem; color: var(--navy); margin-bottom: 12px;">🔄 老師傳授的「AI 百萬次模擬審問」四步驟工作法</h3>
+    <div class="steps-grid">
+      <div class="step-card">
+        <span class="step-num">STEP 1｜餵入全文</span>
+        <h4>讓 AI 扮演嚴格評審</h4>
+        <p>把全組完整的書審報告與簡報草稿丟進 AI，請它站在經濟系教授與業界評審的角度，針對邏輯漏洞、變數設定與矛盾數字提出尖銳問題。</p>
+      </div>
+      <div class="step-card">
+        <span class="step-num">STEP 2｜多輪追問</span>
+        <h4>不要只問一輪就停</h4>
+        <p>拿到第一輪問題後，繼續追問 AI：「如果我這樣回答，評審會不會滿意？如果不滿意，他下一句會怎麼繼續追問？」把防線推演到第三層。</p>
+      </div>
+      <div class="step-card">
+        <span class="step-num">STEP 3｜脫稿實戰</span>
+        <h4>不看稿口頭回答並錄音</h4>
+        <p>組員之間互相抽考，<strong>嚴禁低頭看手機或逐字稿</strong>。練習只看著投影片上的圖表，用自己的白話把經濟邏輯講出來，並全程錄音。</p>
+      </div>
+      <div class="step-card">
+        <span class="step-num">STEP 4｜逐字診斷</span>
+        <h4>錄音轉文字再交給 AI 健檢</h4>
+        <p>將練習時的回答語音轉成文字檔貼給 AI，請 AI 指出「哪裡贅詞太多、哪裡沒回答到重點、語速是否太慢」，反覆修正直到順暢。</p>
+      </div>
+    </div>
+
+    <!-- 可一鍵複製的 AI 模擬提示詞 -->
+    <div class="prompt-box">
+      <div class="prompt-header">
+        <span>💡 老師推薦練習法｜可直接複製貼給 AI 的「模擬評審三輪追問 Prompt」</span>
+        <button class="copy-btn" onclick="copyPrompt()">一鍵複製指令</button>
+      </div>
+      <div class="prompt-text" id="aiPrompt">請你現在扮演一位非常嚴格、精通計量經濟學與實務應用的大學教授評審。我即將進行一場「7分鐘簡報＋3分鐘問答」的專題發表，以下附上我們的書面報告內容。
+請你：
+1. 針對我們的「變數定義、模型設定、前後數據一致性、以及經濟直覺解釋」，提出 5 個最容易被扣分的尖銳問題。
+2. 針對每一個問題，提供一個「30秒內能講完、脫稿且切中要害」的標準回答示範。
+3. 接著模擬「評審聽完回答後不滿意，繼續第二輪追問」的攻防對話，訓練我們的臨場反應。</div>
+    </div>
+
+    <!-- 倒數兩週時程與活動組提醒 -->
+    <div class="schedule-strip">
+      <div class="sched-item">
+        <strong>📅 下禮拜：正式預演（PPT 初稿驗收）</strong>
+        <span>盡力完成 <strong>PPT 初稿</strong>（若真的來不及則報完整版書審），全組脫稿模擬 7 分鐘報告＋3 分鐘問答，聽取老師最後修改建議。</span>
+      </div>
+      <div class="sched-item">
+        <strong>🏆 下下禮拜：正式成果發表</strong>
+        <span>正式簡報嚴格限時 <strong>7 分鐘報告 ＋ 3 分鐘 Q&A</strong>。切記勿照唸手機逐字稿，全員均須上台分工發言。</span>
+      </div>
+      <div class="sched-item">
+        <strong>🎙️ 活動組同步演練</strong>
+        <span>下週預演起，活動組需同步實戰演練<strong>「場控流程宣達、每位組員發言秒數紀錄、臨場串場與時間提醒」</strong>。</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 第二部分：各組加強突破重點總覽 -->
+  <section class="groups-section">
+    <div class="section-heading">
+      <h2>🚀 二、各組需要加強突破的核心重點總覽（共 10 組）</h2>
+      <span style="font-size: 0.85rem; color: var(--muted);">點擊按鈕可快速篩選特定組別</span>
+    </div>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterCards('all', this)">顯示全部小組 (10組)</button>
+      <button class="filter-btn own" onclick="filterCards('g11', this)">⭐ 第11組（本組）</button>
+      <button class="filter-btn" onclick="filterCards('g1', this)">第1組</button>
+      <button class="filter-btn" onclick="filterCards('g2', this)">第2組</button>
+      <button class="filter-btn" onclick="filterCards('g4', this)">第4組</button>
+      <button class="filter-btn" onclick="filterCards('g5', this)">第5組</button>
+      <button class="filter-btn" onclick="filterCards('g6', this)">第6組</button>
+      <button class="filter-btn" onclick="filterCards('g8', this)">第8組</button>
+      <button class="filter-btn" onclick="filterCards('g9', this)">第9組</button>
+      <button class="filter-btn" onclick="filterCards('g10', this)">第10組</button>
+      <button class="filter-btn" onclick="filterCards('g12', this)">第12組</button>
+    </div>
+
+    <div class="group-grid">
+
+      <!-- 第 11 組（本組） -->
+      <article class="g-card featured" data-group="g11">
+        <div>
+          <div class="g-header">
+            <span class="g-badge">第 11 組（本組）</span>
+            <span class="g-focus">邏輯閉環極佳｜強化 7 分鐘視覺節奏</span>
+          </div>
+          <div class="g-title">國際油價衝擊下之價格傳導與獲利分化：台灣中油與台塑石化比較研究</div>
+          <div class="g-block">
+            <span class="g-label">⚡ 需突破的核心痛點</span>
+            <ul>
+              <li>書面邏輯非常嚴謹，但若在 7 分鐘內細唸多組週頻迴歸係數與各年財報數字，容易稀釋「獲利分化機制」的主線張力。</li>
+              <li>需提前準備好跨頻率資料（年報 vs. 週頻油價）與統計口徑差異的簡潔防禦說法。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="g-block">
+          <span class="g-label action">✅ 具體突破行動</span>
+          <ul>
+            <li><strong>一圖破題：</strong>首頁即用「三步推論地圖」講清：HAC 檢定證實零售牌價同步 $\rightarrow$ 獲利落差不在牌價表面，而在「政策吸收深度」與「內外銷結構」。</li>
+            <li><strong>附錄分流：</strong>完整週頻迴歸表移至 Appendix；倒數第二頁用 40 秒精準交代「6.3 研究限制與推論邊界」，展現高度學術成熟度。</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 第 1 組 -->
+      <article class="g-card" data-group="g1">
+        <div>
+          <div class="g-header">
+            <span class="g-badge">第 1 組</span>
+            <span class="g-focus">砍掉技術唸稿｜全員上台分工</span>
+          </div>
+          <div class="g-title">臺灣電商市場結構與家戶線上消費之所得彈性分析</div>
+          <div class="g-block">
+            <span class="g-label">⚡ 需突破的核心痛點</span>
+            <ul>
+              <li>花太多時間講解 White 異質變異數與去均值中心化（Mean-centering）的技術細節，反而把經濟故事講散了。</li>
+              <li>僅 2 人上台報告，且「去均值前後」兩張大表字體過小。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="g-block">
+          <span class="g-label action">✅ 具體突破行動</span>
+          <ul>
+            <li><strong>直擊經濟意涵：</strong>強調「線上日常消費所得彈性 0.57 屬日常必需品，且高薪白領交互項不顯著，證明『所得、教育與六都物流密度』才是關鍵」。</li>
+            <li><strong>版面與人力調整：</strong>去均值前表格與 VIF 移入附錄；補足「去均值依據文獻（如 Aiken &amp; West）」說明，並安排全組員輪流上台。</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 第 2 組 -->
+      <article class="g-card" data-group="g2">
+        <div>
+          <div class="g-header">
+            <span class="g-badge">第 2 組</span>
+            <span class="g-focus">補齊前後邏輯｜消除結尾矛盾</span>
+          </div>
+          <div class="g-title">2026/7/21 外送專法施行後外送員薪資、工時與交通事故之實證分析</div>
+          <div class="g-block">
+            <span class="g-label">⚡ 需突破的核心痛點</span>
+            <ul>
+              <li>結尾突然冒出「專法後前三週時薪 265.8 元、後六週下滑至 225.9 元」，被老師追問原因時當場語塞無法解釋。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="g-block">
+          <span class="g-label action">✅ 具體突破行動</span>
+          <ul>
+            <li><strong>把矛盾變成亮點：</strong>在實證結果頁新增「專法後 9 週時薪走勢圖」，明確指出 8 月平台調漲消費者運費後，訂單萎縮導致外送員「空等無單時間拉長」，進而拉低平均總時薪。</li>
+            <li><strong>強化時間軸對照：</strong>將兩大平台落實去疊單的時間差（7/21 vs. 8/12）與事故階梯下降並排呈現。</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 第 4 組 -->
+      <article class="g-card" data-group="g4">
+        <div>
+          <div class="g-header">
+            <span class="g-badge">第 4 組</span>
+            <span class="g-focus">術語白話化｜跨階段驗證故事</span>
+          </div>
+          <div class="g-title">多重負債組合、升息與房市信用管制下之跨市場風險外溢分析</div>
+          <div class="g-block">
+            <span class="g-label">⚡ 需突破的核心痛點</span>
+            <ul>
+              <li>6 個模型加上 ProxyDSR、Expand、Extent 等英文代號過於艱澀；敘述統計漏掉階段二（JCIC 違約率）資料說明。</li>
+              <li>尚未將階段一的負債門檻與階段二的違約風險做故事串聯。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="g-block">
+          <span class="g-label action">✅ 具體突破行動</span>
+          <ul>
+            <li><strong>全面改用中文名稱：</strong>口頭直接講「負債月薪倍數」與「多重負債滲透率」，主軸聚焦「打房限貸迫使資金外溢至無擔保信貸，而信貸正是升息下違約率飆升的高風險市場」。</li>
+            <li><strong>補上階段二敘述統計與多頭討論：</strong>列出四類貸款違約率，並補充 2012–2026 股市多頭下投資型借貸的討論。</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 第 5 組 -->
+      <article class="g-card" data-group="g5">
+        <div>
+          <div class="g-header">
+            <span class="g-badge">第 5 組</span>
+            <span class="g-focus">完全脫稿報告｜公開自建變數定義</span>
+          </div>
+          <div class="g-title">美台利差擴大、外資動向與匯率傳導機制之實證研究（SVAR）</div>
+          <div class="g-block">
+            <span class="g-label">⚡ 需突破的核心痛點</span>
+            <ul>
+              <li>低頭唸稿比例過高，且連續唸出旋轉矩陣、AIC、白噪音等技術術語；自建外生變數 $Z_1 \sim Z_6$ 未說明編碼方式。</li>
+              <li>簡報中出現不合時宜的搞笑梗圖（巴菲特），影響專業形象。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="g-block">
+          <span class="g-label action">✅ 具體突破行動</span>
+          <ul>
+            <li><strong>刪除梗圖與逐字稿：</strong>只看「脈衝反應圖」用白話講故事——「利差擴大後，外資賣超會讓台幣在 1 個月內快速貶值；但外幣存款全程無反應，推翻資金先停泊外幣帳戶的假說」。</li>
+            <li><strong>補列 $Z_1 \sim Z_6$ 定義表：</strong>清楚寫出事件 0/1 編碼標準，其餘技術檢定全數退入附錄。</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 第 6 組 -->
+      <article class="g-card" data-group="g6">
+        <div>
+          <div class="g-header">
+            <span class="g-badge">第 6 組</span>
+            <span class="g-focus">必背台澳係數對比｜統一幣別標示</span>
+          </div>
+          <div class="g-title">消費者物價指數與薪資關係之跨國實證比較：台灣與澳洲</div>
+          <div class="g-block">
+            <span class="g-label">⚡ 需突破的核心痛點</span>
+            <ul>
+              <li>被老師問「台灣跟澳洲到底誰受通膨影響比較嚴重、從哪個迴歸係數看出來」時全組愣住答不出來。</li>
+              <li>敘述統計幣別混雜，且口頭同時唸出虛無假設與對立假設，浪費時間。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="g-block">
+          <span class="g-label action">✅ 具體突破行動</span>
+          <ul>
+            <li><strong>鎖死四個核心係數：</strong>把台、澳在模型 A（CPI 對實質薪資的負向侵蝕彈性）與模型 B（名目薪資對 CPI 的正向轉嫁彈性）的 4 個數字做成左右對比大字卡，全組背熟並指著圖表回答。</li>
+            <li><strong>只唸對立假設＋強調無單位彈性：</strong>說明取自然對數後係數即為百分比彈性，不受台幣與澳幣匯率影響。</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 第 8 組 -->
+      <article class="g-card" data-group="g8">
+        <div>
+          <div class="g-header">
+            <span class="g-badge">第 8 組</span>
+            <span class="g-focus">控時講完結論｜100% 校對最新數字</span>
+          </div>
+          <div class="g-title">國內住宿價格變動對國人亞洲出境旅遊人次之交叉價格彈性</div>
+          <div class="g-block">
+            <span class="g-label">⚡ 需突破的核心痛點</span>
+            <ul>
+              <li>嚴重超時，時間到時還沒講到結論；開場口報數據與簡報舊表數字打架，且書審頁數超過 15 頁上限。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="g-block">
+          <span class="g-label action">✅ 具體突破行動</span>
+          <ul>
+            <li><strong>用彈性白話句型收尾：</strong>直接說「交叉價格彈性為 2.89，代表國旅住宿價格每漲 1%，國人赴亞洲五國出境人次會增加 2.89%，證實強烈替代效果」。</li>
+            <li><strong>全份文件數字對齊＋頁數瘦身：</strong>寒暑假編碼細節與 ADF 單根檢定全數移入 Appendix，確保摘要、迴歸表與結論數字完全一致。</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 第 9 組 -->
+      <article class="g-card" data-group="g9">
+        <div>
+          <div class="g-header">
+            <span class="g-badge">第 9 組</span>
+            <span class="g-focus">補跑「婚姻狀況」控制變數｜避免超時</span>
+          </div>
+          <div class="g-title">經濟能力獨立是否最幸福？個人經濟條件、成年子女與父母同住之幸福感探討</div>
+          <div class="g-block">
+            <span class="g-label">⚡ 需突破的核心痛點</span>
+            <ul>
+              <li>花過多時間唸樣本清理與敘述統計，導致最後結論沒講完就被打斷。</li>
+              <li>樣本為 29 歲以上成年人，卻遺漏<strong>「婚姻狀況」</strong>這個會劇烈影響同住與幸福感的核心控制變數。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="g-block">
+          <span class="g-label action">✅ 具體突破行動</span>
+          <ul>
+            <li><strong>補跑加入「婚姻狀況」的模型：</strong>從 2024 家庭動態調查補抓婚姻變數放入 Logit 與 OLS 迴歸（並比較未婚 vs. 已婚子樣本），直接回應老師建議。</li>
+            <li><strong>15 秒帶過樣本篩選：</strong>把時間留給核心反差——「高收入讓人搬出去，但搬出去不代表更幸福，『親子關係』與『家庭總收入』才是幸福關鍵」。</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 第 10 組 -->
+      <article class="g-card" data-group="g10">
+        <div>
+          <div class="g-header">
+            <span class="g-badge">第 10 組</span>
+            <span class="g-focus">補齊政策代理變數｜放大表格字體</span>
+          </div>
+          <div class="g-title">重大國際事件衝擊下臺灣油價與民生物價之動態關聯分析</div>
+          <div class="g-block">
+            <span class="g-label">⚡ 需突破的核心痛點</span>
+            <ul>
+              <li>假設五要檢驗「政府油價平穩措施緩衝效果」，模型中卻沒有任何政策變數；表格字體小到放大也看不見。</li>
+              <li>僅 2 人上台且語速偏慢（活動組會計算每人發言秒數）。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="g-block">
+          <span class="g-label action">✅ 具體突破行動</span>
+          <ul>
+            <li><strong>補救假設五：</strong>以「國際原油漲幅推算價 vs. 國內 95 牌價之差額」作為平穩機制緩衝代理指標納入模型（或誠實修正假設五為波動率對照描述並寫入研究限制）。</li>
+            <li><strong>重製大字版圖表＋全員接力：</strong>表格字體至少 16pt 以上，4 位組員每人分配 1 分 45 秒、加快語速脫稿演練。</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 第 12 組 -->
+      <article class="g-card" data-group="g12">
+        <div>
+          <div class="g-header">
+            <span class="g-badge">第 12 組</span>
+            <span class="g-focus">用人話解釋三個假設｜凸顯城鄉不顯著亮點</span>
+          </div>
+          <div class="g-title">青少年數位素養之形成：家庭背景與父母教養角色之階層迴歸分析</div>
+          <div class="g-block">
+            <span class="g-label">⚡ 需突破的核心痛點</span>
+            <ul>
+              <li>結果頁只唸「模型一到四 R² 增加 8%、有三個星號」，被老師直接批評「講那個沒意義，要解釋三個假設成立代表什麼」。</li>
+              <li>未說明為何不使用 TIGPS 2023 第一波追蹤資料（如前期學業表現或補習變數）。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="g-block">
+          <span class="g-label action">✅ 具體突破行動</span>
+          <ul>
+            <li><strong>把統計數字翻成白話故事：</strong>直接講「除了家庭社經地位與一般陪伴外，父母的『積極數位教養（引導媒體識讀）』能帶來最強的額外提升力」。</li>
+            <li><strong>升格「城鄉不顯著」為核心結論：</strong>對比 20 年前李美華（2004）的城鄉硬體落差，指出 2024 年數位落差已從「城鄉距離」轉移為「家庭教養落差」，並於限制中交代未使用第一波資料的原因。</li>
+          </ul>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+</div>
+
+<script>
+  function filterCards(groupId, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    document.querySelectorAll('.g-card').forEach(card => {
+      if (groupId === 'all' || card.getAttribute('data-group') === groupId) {
+        card.classList.remove('hidden');
+      } else {
+        card.classList.add('hidden');
+      }
+    });
+  }
+
+  function copyPrompt() {
+    const text = document.getElementById('aiPrompt').innerText;
+    navigator.clipboard.writeText(text).then(() => {
+      const btn = document.querySelector('.copy-btn');
+      const original = btn.innerText;
+      btn.innerText = '已複製！快貼給 AI 對練';
+      btn.style.background = '#0f766e';
+      setTimeout(() => {
+        btn.innerText = original;
+        btn.style.background = '#1e40af';
+      }, 2200);
+    });
+  }
+</script>
+
+</body>
+</html>
