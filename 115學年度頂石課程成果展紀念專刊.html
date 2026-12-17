@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>淡江大學經濟學系 115學年度頂石課程成果展｜專業紀念專刊</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700&family=Noto+Serif+TC:wght@500;600;700;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              DEFAULT: '#0F2537',
+              light: '#1B3B56',
+              dark: '#091724'
+            },
+            parchment: {
+              DEFAULT: '#FAF8F5',
+              warm: '#F3EFEA',
+              card: '#FFFFFF'
+            },
+            champagne: {
+              DEFAULT: '#B8860B',
+              light: '#D4AF37',
+              soft: '#F7F1E1',
+              border: '#E5D3A1'
+            }
+          },
+          fontFamily: {
+            serif: ['"Noto Serif TC"', 'Georgia', 'serif'],
+            sans: ['"Noto Sans TC"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: #FAF8F5;
+      color: #1E293B;
+      font-family: 'Noto Sans TC', sans-serif;
+    }
+    .hero-pattern {
+      background-color: #0F2537;
+      background-image:
+        radial-gradient(circle at 18% 22%, rgba(212, 175, 55, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 82% 78%, rgba(184, 134, 11, 0.12) 0%, transparent 50%),
+        linear-gradient(135deg, #091724 0%, #0F2537 55%, #18364F 100%);
+    }
+    .gold-divider {
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #C59B27, transparent);
+    }
+    .photo-slot.drag-over {
+      border-color: #B8860B !important;
+      background-color: #F7F1E1 !important;
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #F3EFEA; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+
+    @page {
+      size: A4 portrait;
+      margin: 12mm;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body {
+        background-color: #FFFFFF !important;
+        color: #0F172A !important;
+        font-size: 10pt;
+      }
+      .hero-pattern {
+        background: #0F2537 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .tab-panel {
+        display: block !important;
+        margin-bottom: 1.5rem !important;
+        break-inside: avoid;
+      }
+      .group-details {
+        display: block !important;
+      }
+      .group-card {
+        break-inside: auto;
+        page-break-before: always;
+        border: 1px solid #CBD5E1 !important;
+        box-shadow: none !important;
+        margin-bottom: 1rem !important;
+      }
+      .group-card:first-child {
+        page-break-before: auto;
+      }
+      .print-avoid-break {
+        break-inside: avoid;
+      }
+      .photo-slot-empty {
+        border: 1.5px dashed #94A3B8 !important;
+        background: #F8FAFC !important;
+      }
+      .photo-slot img {
+        max-height: 220px !important;
+        object-fit: cover !important;
+      }
+      input.caption-input {
+        border: none !important;
+        background: transparent !important;
+        padding: 0 !important;
+        font-weight: 600;
+        color: #0F2537 !important;
+      }
+      footer {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-champagne-soft selection:text-navy">
+
+  <!-- Toast 提示 -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden transform transition-all duration-300 translate-y-4 opacity-0 no-print">
+    <div class="bg-navy text-white px-5 py-3 rounded-xl shadow-2xl border border-champagne/40 flex items-center gap-3 text-sm font-medium">
+      <span class="w-2.5 h-2.5 rounded-full bg-champagne-light"></span>
+      <span id="toast-msg">操作完成</span>
+    </div>
+  </div>
+
+  <!-- 1. 紀念專刊主視覺 -->
+  <header class="hero-pattern text-white relative overflow-hidden border-b-4 border-champagne">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 relative z-10">
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/10 border border-champagne/40 backdrop-blur-sm text-champagne-light text-xs sm:text-sm tracking-widest font-medium">
+          <span>TAMKANG UNIVERSITY ・ DEPARTMENT OF ECONOMICS ・ 2026.12.15</span>
+        </div>
+        <button onclick="prepareAndPrint()" class="no-print inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-champagne hover:bg-champagne-light text-white text-xs sm:text-sm font-semibold shadow-lg transition cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+          列印 / 輸出專業紀念專刊 (PDF)
+        </button>
+      </div>
+
+      <div class="max-w-4xl">
+        <p class="text-champagne-light font-serif text-base sm:text-lg tracking-widest mb-2">
+          TKU Economics Capstone Showcase 2026・完整典藏紀念專刊
+        </p>
+        <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-tight text-white mb-5">
+          淡江大學 115學年度<br class="sm:hidden" />經濟學系頂石課程成果展
+        </h1>
+        <p class="text-slate-200 text-base sm:text-xl font-light leading-relaxed mb-8 border-l-2 border-champagne pl-4">
+          經濟實證與數據洞察・雙場次跨評審交流・學用合一的四年總檢驗
+        </p>
+        <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-3xl">
+          本紀念專刊完整收錄 10 組專題研究報告重點、活動四大環節紀實、雙教室（B302G／B302F）口頭發表實況與評審 Q&amp;A，以及第一階段書面審查 6 位產學評審委員之專業評語與建議統整（不含分數），並內建現場照片上傳圖框，供師生自由典藏並輸出為 A4 紀念刊物。
+        </p>
+      </div>
+
+      <!-- 關鍵數據紀念卡片 -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5 mt-10">
+        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 sm:p-5">
+          <div class="text-champagne-light text-xs font-semibold tracking-wider uppercase mb-1">Empirical Teams</div>
+          <div class="font-serif text-2xl sm:text-3xl font-bold text-white">10 組專題團隊</div>
+          <p class="text-slate-300 text-xs sm:text-sm mt-1.5">第 1–2、4–6、8–12 組（含首屆籌備組第 3 組）</p>
+        </div>
+        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 sm:p-5">
+          <div class="text-champagne-light text-xs font-semibold tracking-wider uppercase mb-1">Advisory Panel</div>
+          <div class="font-serif text-2xl sm:text-3xl font-bold text-white">6 位產學評審</div>
+          <p class="text-slate-300 text-xs sm:text-sm mt-1.5">3 位校外企業領袖與銀行協理 ＋ 3 位本系專任教授</p>
+        </div>
+        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 sm:p-5">
+          <div class="text-champagne-light text-xs font-semibold tracking-wider uppercase mb-1">Dual Sessions</div>
+          <div class="font-serif text-2xl sm:text-3xl font-bold text-white">7 分簡報 + 3 分 Q&amp;A</div>
+          <p class="text-slate-300 text-xs sm:text-sm mt-1.5">B302G / B302F 雙教室上下半場跨評審輪替交流</p>
+        </div>
+        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 sm:p-5">
+          <div class="text-champagne-light text-xs font-semibold tracking-wider uppercase mb-1">Student Autonomy</div>
+          <div class="font-serif text-2xl sm:text-3xl font-bold text-white">首屆學生自主籌辦</div>
+          <p class="text-slate-300 text-xs sm:text-sm mt-1.5">奠基 117 學年度三班必修成果展傳承典範</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. 黏貼式導覽列 -->
+  <nav class="sticky top-0 z-40 bg-parchment/95 backdrop-blur-md border-b border-champagne-border shadow-sm no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-14 sm:h-16 overflow-x-auto gap-4">
+        <a href="#" class="font-serif font-bold text-navy text-sm sm:text-base whitespace-nowrap flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-champagne"></span>
+          115 頂石成果展專刊
+        </a>
+        <div class="flex items-center gap-1.5 sm:gap-2.5 text-xs sm:text-sm font-medium whitespace-nowrap">
+          <a href="#people-section" class="px-3 py-2 rounded-lg text-slate-700 hover:text-navy hover:bg-champagne-soft transition">師長與籌備陣容</a>
+          <a href="#dialogue-section" class="px-3 py-2 rounded-lg text-slate-700 hover:text-navy hover:bg-champagne-soft transition">四大環節紀實</a>
+          <a href="#gallery-section" class="px-3 py-2 rounded-lg text-slate-700 hover:text-navy hover:bg-champagne-soft transition">現場影像上傳</a>
+          <a href="#groups-section" class="px-3 py-2 rounded-lg bg-navy text-white hover:bg-navy-light transition shadow-sm">10 組專題與評審總覽</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-16">
+
+    <!-- 3. 活動籌備與產學評審陣容 -->
+    <section id="people-section" class="scroll-mt-20 print-avoid-break">
+      <div class="text-center max-w-3xl mx-auto mb-10">
+        <span class="text-xs font-bold tracking-widest uppercase text-champagne">People &amp; Organization</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy mt-1">活動籌備與產學評審陣容</h2>
+        <div class="gold-divider w-24 mx-auto my-3"></div>
+        <p class="text-slate-600 text-sm sm:text-base">
+          匯聚金融實務、產業領袖與學術研究視角，陪伴大四學子完成大學四年最關鍵的實證總檢驗。
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- 校外貴賓評審 -->
+        <div class="bg-white rounded-2xl border border-champagne-border/80 shadow-sm p-6 relative overflow-hidden">
+          <div class="absolute top-0 inset-x-0 h-1.5 bg-champagne"></div>
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-xl bg-champagne-soft text-champagne flex items-center justify-center font-serif font-bold text-lg">賓</div>
+            <div>
+              <h3 class="font-serif font-bold text-lg text-navy">校外產學貴賓評審</h3>
+              <p class="text-xs text-slate-500">企業實務與金融風控視角把關</p>
+            </div>
+          </div>
+          <ul class="space-y-4 text-sm">
+            <li class="p-3 rounded-xl bg-parchment border border-slate-100">
+              <div class="font-bold text-navy text-base">廖仁傑 協理／教授</div>
+              <div class="text-champagne font-medium text-xs mt-0.5">國泰世華銀行 林口分行協理｜兼任教職、財經作家</div>
+              <p class="text-slate-600 text-xs mt-1.5 leading-relaxed">長期致力財經知識推廣並於本系授課，從銀行授信實務與社會大眾解讀視角給予深刻指導。</p>
+            </li>
+            <li class="p-3 rounded-xl bg-parchment border border-slate-100">
+              <div class="font-bold text-navy text-base">呂宗宜 總經理</div>
+              <div class="text-champagne font-medium text-xs mt-0.5">友礦材料股份有限公司 總經理｜本系博士班傑出系友</div>
+              <p class="text-slate-600 text-xs mt-1.5 leading-relaxed">產業經濟學系博士班畢業學長，睽違五年重返母校，高度肯定學弟妹資料蒐集深度與團隊默契。</p>
+            </li>
+            <li class="p-3 rounded-xl bg-parchment border border-slate-100">
+              <div class="font-bold text-navy text-base">劉恆禎 執行長</div>
+              <div class="text-champagne font-medium text-xs mt-0.5">恆昌國際事業有限公司 執行長</div>
+              <p class="text-slate-600 text-xs mt-1.5 leading-relaxed">深耕產業經營與企業管理，讚嘆同學的企圖心與社會洞察力，鼓勵畢業後勇敢展現專業自信。</p>
+            </li>
+          </ul>
+        </div>
+
+        <!-- 校內指導與評審教師 -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 relative overflow-hidden">
+          <div class="absolute top-0 inset-x-0 h-1.5 bg-navy"></div>
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-xl bg-navy/10 text-navy flex items-center justify-center font-serif font-bold text-lg">師</div>
+            <div>
+              <h3 class="font-serif font-bold text-lg text-navy">校內指導與評審教師</h3>
+              <p class="text-xs text-slate-500">學術嚴謹度與計量方法引航</p>
+            </div>
+          </div>
+          <ul class="space-y-3.5 text-sm">
+            <li class="p-3 rounded-xl bg-parchment border border-slate-100">
+              <div class="font-bold text-navy text-base">陳炤良 系主任</div>
+              <div class="text-slate-500 font-medium text-xs mt-0.5">淡江大學經濟學系 系主任</div>
+              <p class="text-slate-600 text-xs mt-1 leading-relaxed">親臨開幕致詞並頒發感謝狀，推動首屆學生自主籌辦模式，為 117 學年三班必修立下典範。</p>
+            </li>
+            <li class="p-3 rounded-xl bg-parchment border border-slate-100">
+              <div class="font-bold text-navy text-base">池秉聰 教授</div>
+              <div class="text-slate-500 font-medium text-xs mt-0.5">頂石課程授課與指導教授（B302G 場次評審）</div>
+              <p class="text-slate-600 text-xs mt-1 leading-relaxed">陪伴全班從零發想選題、清洗數據到站上發表舞臺，針對各組不同的計量模型傾力指導。</p>
+            </li>
+            <li class="p-3 rounded-xl bg-parchment border border-slate-100">
+              <div class="font-bold text-navy text-base">楊博傑 教授 &amp; 林亦珍 教授</div>
+              <div class="text-slate-500 font-medium text-xs mt-0.5">本系專任評審教師（B302F 場次評審）</div>
+              <p class="text-slate-600 text-xs mt-1 leading-relaxed">精準點出模型設定、代理變數、資料頻率與政策傳導機制之關鍵改進方向。</p>
+            </li>
+          </ul>
+        </div>
+
+        <!-- 幕後推手與學生團隊 -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 relative overflow-hidden">
+          <div class="absolute top-0 inset-x-0 h-1.5 bg-teal-700"></div>
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-xl bg-teal-50 text-teal-800 flex items-center justify-center font-serif font-bold text-lg">承</div>
+            <div>
+              <h3 class="font-serif font-bold text-lg text-navy">幕後推手與學生團隊</h3>
+              <p class="text-xs text-slate-500">四年陪伴感恩與首屆自主籌辦</p>
+            </div>
+          </div>
+          <ul class="space-y-3.5 text-sm">
+            <li class="p-3 rounded-xl bg-amber-50/70 border border-amber-200/80">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-bold text-navy text-base">黃怡鈴 助教</span>
+                <span class="text-[11px] bg-amber-100 text-amber-900 px-2 py-0.5 rounded-full font-semibold shrink-0">特別獻花致謝</span>
+              </div>
+              <p class="text-slate-600 text-xs mt-1.5 leading-relaxed">自本屆同學大一入學起一路陪伴四年，歷年為課程加班籌備；適逢經濟系與產經系整併前夕的最後一年服務，閉幕式由主任代表全體師生獻花致謝。</p>
+            </li>
+            <li class="p-3 rounded-xl bg-parchment border border-slate-100">
+              <div class="font-bold text-navy text-base">廖珮瑜 助教</div>
+              <p class="text-slate-600 text-xs mt-1 leading-relaxed">協助活動行政協調、評審聯繫與現場事務支援，確保雙教室流程順暢。</p>
+            </li>
+            <li class="p-3 rounded-xl bg-parchment border border-slate-100">
+              <div class="font-bold text-navy text-base">呂晏瑜 主持人 ＆ 首屆活動籌備組（第 3 組）</div>
+              <div class="text-xs text-teal-800 font-medium mt-0.5">組員：翁于晴、楊詩語、陳昱庭、吳佩蓉、黃品淳、呂晏瑜</div>
+              <p class="text-slate-600 text-xs mt-1 leading-relaxed">首次由修課學生統籌開幕、評審共識會議、計時場控、訪談錄影與大合照，展現高度執行力與專業風範。</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 四大環節活動紀實（已移除共識會議小插曲） -->
+    <section id="dialogue-section" class="scroll-mt-20">
+      <div class="text-center max-w-3xl mx-auto mb-8">
+        <span class="text-xs font-bold tracking-widest uppercase text-champagne">Official Chronicle</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy mt-1">成果展完整流程與紀實</h2>
+        <div class="gold-divider w-24 mx-auto my-3"></div>
+        <p class="text-slate-600 text-sm sm:text-base">
+          自開幕典禮、評審共識會議、雙場次專題發表至閉幕總評，完整紀錄 2026 年 12 月 15 日的榮耀時刻。
+        </p>
+      </div>
+
+      <!-- 分頁籤按鈕 -->
+      <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-6 no-print" role="tablist">
+        <button onclick="switchTab('tab-opening', this)" class="tab-btn active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-navy text-white shadow-sm transition cursor-pointer">
+          第一幕：開幕典禮
+        </button>
+        <button onclick="switchTab('tab-consensus', this)" class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-navy transition cursor-pointer">
+          第二幕：評審共識會議
+        </button>
+        <button onclick="switchTab('tab-presentations', this)" class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-navy transition cursor-pointer">
+          第三幕：雙場次發表精華
+        </button>
+        <button onclick="switchTab('tab-closing', this)" class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-navy transition cursor-pointer">
+          第四幕：閉幕總評與致謝
+        </button>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-champagne-border/80 shadow-sm p-6 sm:p-8 space-y-6">
+        <!-- 第一幕：開幕典禮 -->
+        <div id="tab-opening" class="tab-panel space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
+            <div>
+              <span class="text-xs font-bold text-champagne tracking-wider">ACT I ・ B507 教室</span>
+              <h3 class="font-serif text-xl font-bold text-navy">開幕典禮：盛裝登場、主任期勉與賽制宣達</h3>
+            </div>
+            <span class="text-xs bg-parchment-warm text-slate-600 px-3 py-1 rounded-full font-medium">12:00 – 12:35</span>
+          </div>
+
+          <div class="space-y-4 text-sm sm:text-base leading-relaxed">
+            <div class="flex flex-col sm:flex-row gap-3 p-4 rounded-xl bg-parchment border border-slate-100">
+              <div class="sm:w-40 shrink-0">
+                <span class="inline-block px-2.5 py-1 rounded-md bg-navy text-white text-xs font-bold">主持人 呂晏瑜</span>
+                <div class="text-xs text-slate-400 mt-1">活動籌備組</div>
+              </div>
+              <div class="text-slate-700 space-y-2">
+                <p>「各位評審、各位師長、各位同學們大家午安！歡迎來到淡江大學 115 學年度經濟學系頂石課程成果展。」</p>
+                <p>「對於大四同學來說，頂石課程不只是課堂學習，更是把大學四年所學的模型與理論真正拿出來檢驗、洞察真實市場的舞臺。本屆秉持三大核心：第一是<strong>『經濟實證與數據洞察』</strong>；第二是<strong>『雙場次跨評審交流』</strong>；第三是<strong>『學用合一的成果展現』</strong>。」</p>
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3 p-4 rounded-xl bg-champagne-soft/50 border border-champagne-border">
+              <div class="sm:w-40 shrink-0">
+                <span class="inline-block px-2.5 py-1 rounded-md bg-champagne text-white text-xs font-bold">陳炤良 系主任</span>
+                <div class="text-xs text-slate-500 mt-1">開幕致詞與叮嚀</div>
+              </div>
+              <div class="text-slate-800 space-y-2.5">
+                <p>「今天看到大家盛裝出席，顯見各位把這場成果展看得非常慎重。首先要特別感謝<strong>池秉聰老師</strong>的指導——頂石課程每年面對同學多元而具挑戰性的研究題目，投入的心血尤為可貴。」</p>
+                <p>「本屆是重要的<strong>示範班級</strong>，我們首度成立學生『活動籌備組』自主承辦成果展，為 <strong>117 學年度三班必修課程</strong>建立良好傳承制度。」</p>
+                <p class="bg-white/80 p-3 rounded-lg border border-champagne/30 text-navy font-medium">
+                  <strong>主任核心叮嚀：</strong>「表現完不完美不是最重要，<strong>『完整』才是關鍵</strong>——完整包含精準的時間掌控。請各組嚴守計時規範，展現經濟學人的專業紀律。」
+                </p>
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3 p-4 rounded-xl bg-parchment border border-slate-100">
+              <div class="sm:w-40 shrink-0">
+                <span class="inline-block px-2.5 py-1 rounded-md bg-navy text-white text-xs font-bold">賽制與分場說明</span>
+                <div class="text-xs text-slate-400 mt-1">雙場次輪替</div>
+              </div>
+              <div class="text-slate-700 space-y-2">
+                <p>10 組發表團隊分兩場次同步進行：<strong>第一組別場次（第 1、2、4、5、6 組）</strong>與<strong>第二組別場次（第 8、9、10、11、12 組）</strong>，下半場組別順序不變、兩間教室評審對調。每組<strong>簡報 7 分鐘</strong>（第 6 分鐘響鈴一聲提醒、第 7 分鐘響鈴兩聲結束），接續<strong>評審 Q&amp;A 3 分鐘</strong>。</p>
+                <p class="text-xs text-slate-500">第一教室（B302G）評審：池秉聰教授、呂宗宜總經理、廖仁傑教授｜第二教室（B302F）評審：劉恆禎執行長、楊博傑教授、林亦珍教授</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 第二幕：評審共識會議（專業純淨版，無小插曲） -->
+        <div id="tab-consensus" class="tab-panel hidden space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
+            <div>
+              <span class="text-xs font-bold text-champagne tracking-wider">ACT II ・ 評審會議室</span>
+              <h3 class="font-serif text-xl font-bold text-navy">評審共識會議：三大核心維度與五級距評分基準</h3>
+            </div>
+            <span class="text-xs bg-parchment-warm text-slate-600 px-3 py-1 rounded-full font-medium">12:35 – 12:50</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="p-5 rounded-xl bg-parchment border border-slate-200">
+              <h4 class="font-serif font-bold text-navy text-base mb-3">三大核心評分維度</h4>
+              <ol class="list-decimal list-inside text-xs sm:text-sm text-slate-700 space-y-2 leading-relaxed">
+                <li><strong>核心內容與脫稿表達：</strong>能否完整交代研究動機、計量發現與商業政策建議，並以清晰口語詮釋計量結果。</li>
+                <li><strong>現場 Q&amp;A 邏輯思辨：</strong>面對計量方法、資料限制與商業可行性提問時，能否切中核心、提出具數據支撐之回應。</li>
+                <li><strong>簡報視覺與團隊默契：</strong>圖表重點明確、資訊層次清晰，展現專業儀態與團隊協作能力。</li>
+              </ol>
+            </div>
+            <div class="p-5 rounded-xl bg-parchment border border-slate-200">
+              <h4 class="font-serif font-bold text-navy text-base mb-3">五級距評鑑指標（基準錨點 80 分）</h4>
+              <ul class="text-xs sm:text-sm text-slate-700 space-y-2 leading-relaxed">
+                <li><strong class="text-champagne">90–100 分（卓越）：</strong>重點精準，Q&amp;A 直擊核心且具高度數據說服力。</li>
+                <li><strong class="text-navy">81–89 分（優秀良好）：</strong>溝通順暢、回答準確得體，整體表現穩健。</li>
+                <li><strong>80 分（基準線）：</strong>完整呈現簡報內容且無重大失誤。</li>
+                <li><strong class="text-amber-700">70–79 分（待改進）：</strong>重點未完全聚焦、過度依賴講稿或回應偏離核心。</li>
+                <li><strong class="text-rose-700">60–69 分（嚴重不足）：</strong>簡報結構混亂、對研究內容掌握不足。</li>
+              </ul>
+            </div>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-500 italic bg-parchment-warm/60 rounded-xl px-4 py-3 border border-slate-200/70">
+            說明：本紀念專刊忠實收錄評審委員之專業指導意見與研究精進建議，以學術交流與典藏傳承為宗旨，不揭露個別分數。
+          </p>
+        </div>
+
+        <!-- 第三幕：雙場次發表精華導覽 -->
+        <div id="tab-presentations" class="tab-panel hidden space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
+            <div>
+              <span class="text-xs font-bold text-champagne tracking-wider">ACT III ・ B302G &amp; B302F 雙教室</span>
+              <h3 class="font-serif text-xl font-bold text-navy">雙場次專題發表精華導覽</h3>
+            </div>
+            <span class="text-xs bg-parchment-warm text-slate-600 px-3 py-1 rounded-full font-medium">12:50 – 14:40</span>
+          </div>
+
+          <p class="text-sm text-slate-600">
+            上下半場兩輪交鋒中，6 位產學評審針對計量設定、代理變數、真實產業運作與政策落地提出精闢剖析。點擊任一組別即可直達完整專題檔案卡：
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm" id="act3Links"></div>
+        </div>
+
+        <!-- 第四幕：閉幕總評與珍重致謝 -->
+        <div id="tab-closing" class="tab-panel hidden space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
+            <div>
+              <span class="text-xs font-bold text-champagne tracking-wider">ACT IV ・ B507 教室</span>
+              <h3 class="font-serif text-xl font-bold text-navy">閉幕總評、感謝狀頒發與珍重致謝</h3>
+            </div>
+            <span class="text-xs bg-parchment-warm text-slate-600 px-3 py-1 rounded-full font-medium">14:45 – 圓滿落幕</span>
+          </div>
+
+          <div class="space-y-4 text-sm sm:text-base leading-relaxed">
+            <div class="flex flex-col sm:flex-row gap-3 p-4 rounded-xl bg-parchment border border-slate-100">
+              <div class="sm:w-44 shrink-0">
+                <span class="inline-block px-2.5 py-1 rounded-md bg-navy text-white text-xs font-bold">呂宗宜 總經理</span>
+                <div class="text-xs text-slate-500 mt-1">友礦材料・博士班系友</div>
+              </div>
+              <div class="text-slate-700 space-y-1.5">
+                <p>「睽違五年再度擔任評審，明顯感受到各位在變數選取與資料蒐集能力上更為嚴謹且進步顯著，甚至有組別自行整理立法院預算中心報告佐證，令人深受感動。」</p>
+                <p>「十組紮實的專題背後凝聚了師生共同的心血，這份團隊向心力與解決問題的歷程，將是各位未來最珍貴的資產。」</p>
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3 p-4 rounded-xl bg-parchment border border-slate-100">
+              <div class="sm:w-44 shrink-0">
+                <span class="inline-block px-2.5 py-1 rounded-md bg-navy text-white text-xs font-bold">廖仁傑 協理／教授</span>
+                <div class="text-xs text-slate-500 mt-1">國泰世華銀行・財經作家</div>
+              </div>
+              <div class="text-slate-700 space-y-2">
+                <p>「本屆報告兼具<strong>『廣度』</strong>與<strong>『深度』</strong>，議題緊扣當代脈動，方法涵蓋多變量 Logit、Panel Data 至 Hansen 門檻迴歸，展現經濟學系的實證實力。」</p>
+                <p class="bg-champagne-soft/60 p-3 rounded-lg border border-champagne-border text-navy font-medium">
+                  <strong>給畢業生的四項核心期勉：</strong>「在 AI 時代，經濟學訓練出的邏輯思辨是最大優勢。請務必持續精進：<strong>① 數據分析能力、② 跨領域整合、③ 誠信與責任感、④ 團隊合作</strong>。」
+                </p>
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3 p-4 rounded-xl bg-parchment border border-slate-100">
+              <div class="sm:w-44 shrink-0">
+                <span class="inline-block px-2.5 py-1 rounded-md bg-navy text-white text-xs font-bold">劉恆禎 執行長</span>
+                <div class="text-xs text-slate-500 mt-1">恆昌國際事業有限公司</div>
+              </div>
+              <div class="text-slate-700">
+                <p>「同學們的企圖心、觀察力與問題意識皆令人驚豔。鼓勵大家帶著這份對社會現象的敏銳度與熱情，在未來職場與研究所勇敢站上舞臺、展現專業自信。」</p>
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3 p-4 rounded-xl bg-amber-50/80 border border-amber-200">
+              <div class="sm:w-44 shrink-0">
+                <span class="inline-block px-2.5 py-1 rounded-md bg-amber-700 text-white text-xs font-bold">溫馨獻花儀式</span>
+                <div class="text-xs text-amber-900 mt-1">致謝黃怡鈴助教</div>
+              </div>
+              <div class="text-slate-800 space-y-1.5">
+                <p>由陳炤良系主任逐一頒發感謝狀予六位評審委員並合影後，全體師生獻花致謝陪伴本屆同學走過大學四年的<strong>黃怡鈴助教</strong>。</p>
+                <p>陳主任表示，怡鈴助教自本屆大一入學起陪伴至今，歷年為課程全心投入；於經濟系與產經系整併前夕，謹代表全系向助教致上最誠摯的謝意。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 現場精彩影像典藏（可上傳照片之紀念專刊圖片框） -->
+    <section id="gallery-section" class="scroll-mt-20">
+      <div class="text-center max-w-3xl mx-auto mb-8">
+        <span class="text-xs font-bold tracking-widest uppercase text-champagne">Commemorative Photo Gallery</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy mt-1">現場精彩影像典藏</h2>
+        <div class="gold-divider w-24 mx-auto my-3"></div>
+        <p class="text-slate-600 text-sm sm:text-base">
+          點擊或拖曳照片至下方圖框即可即時上傳活動現場紀錄，並可自由編輯圖說；列印輸出時將自動以高清版面編排入紀念專刊。
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5" id="galleryGrid">
+        <!-- 由 JS 動態生成 6 個可上傳圖片框 -->
+      </div>
+    </section>
+
+    <!-- 6. 10 組專題實證檔案、雙場次實況與書審評語總覽 -->
+    <section id="groups-section" class="scroll-mt-20">
+      <div class="text-center max-w-3xl mx-auto mb-8">
+        <span class="text-xs font-bold tracking-widest uppercase text-champagne">Complete Archive &amp; Reviews</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy mt-1">各組專題實證報告、雙場次 Q&amp;A 與書審評語總覽</h2>
+        <div class="gold-divider w-24 mx-auto my-3"></div>
+        <p class="text-slate-600 text-sm sm:text-base">
+          完整融合專題核心摘要、現場情境對話與改善參考、雙教室（B302G／B302F）實況 Q&amp;A，以及 6 位評審第一階段書面審查評語（不含分數）。
+        </p>
+      </div>
+
+      <!-- 搜尋、篩選與控制列 -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 mb-6 space-y-4 no-print">
+        <div class="flex flex-col md:flex-row gap-3 justify-between">
+          <div class="relative flex-1">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            <input type="text" id="searchInput" oninput="filterGroups()" placeholder="搜尋組別、主題、組員、計量方法或評審評語..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-navy focus:ring-2 focus:ring-navy/10" />
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button onclick="toggleAllDetails(true)" class="px-3.5 py-2.5 rounded-xl bg-parchment hover:bg-slate-200/70 text-navy text-xs sm:text-sm font-semibold border border-slate-200 transition cursor-pointer">
+              全部展開明細
+            </button>
+            <button onclick="toggleAllDetails(false)" class="px-3.5 py-2.5 rounded-xl bg-parchment hover:bg-slate-200/70 text-slate-600 text-xs sm:text-sm font-semibold border border-slate-200 transition cursor-pointer">
+              全部收合
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100">
+          <span class="text-xs font-bold text-slate-500 mr-1">評審關注維度：</span>
+          <button onclick="setDimensionFilter('all', this)" class="dim-btn active px-3 py-1.5 rounded-full text-xs font-semibold bg-navy text-white transition cursor-pointer">全部 (10)</button>
+          <button onclick="setDimensionFilter('econometrics', this)" class="dim-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-parchment text-slate-700 hover:bg-champagne-soft border border-slate-200 transition cursor-pointer">計量方法修正</button>
+          <button onclick="setDimensionFilter('variables', this)" class="dim-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-parchment text-slate-700 hover:bg-champagne-soft border border-slate-200 transition cursor-pointer">資料來源與變數</button>
+          <button onclick="setDimensionFilter('policy', this)" class="dim-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-parchment text-slate-700 hover:bg-champagne-soft border border-slate-200 transition cursor-pointer">政策與商業轉譯</button>
+          <button onclick="setDimensionFilter('presentation', this)" class="dim-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-parchment text-slate-700 hover:bg-champagne-soft border border-slate-200 transition cursor-pointer">簡報與表達</button>
+        </div>
+
+        <div class="flex items-center gap-1.5 overflow-x-auto pt-2 border-t border-slate-100" id="groupJumpBar"></div>
+      </div>
+
+      <!-- 卡片容器 -->
+      <div id="groupsContainer" class="space-y-6"></div>
+
+      <div id="emptyState" class="hidden text-center py-12 bg-white rounded-2xl border border-slate-200">
+        <p class="text-slate-500 text-sm">找不到符合條件的專題組別，請清除搜尋關鍵字或切換篩選維度。</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 返回頂部 -->
+  <button id="backToTopBtn" onclick="window.scrollTo({top:0, behavior:'smooth'})" class="hidden fixed bottom-6 right-6 z-40 p-3 rounded-full bg-navy text-white shadow-lg hover:bg-champagne transition cursor-pointer no-print" aria-label="返回頂部">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 15l7-7 7 7"/></svg>
+  </button>
+
+  <!-- 頁尾紀念落款 -->
+  <footer class="bg-navy text-slate-300 border-t-4 border-champagne py-10 mt-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+      <div>
+        <div class="font-serif font-bold text-white text-base">淡江大學 115學年度 經濟學系頂石課程成果展</div>
+        <p class="text-slate-400 mt-1">Tamkang University Department of Economics ・ Capstone Course Showcase Commemorative Journal</p>
+      </div>
+      <div class="text-slate-400 text-center sm:text-right">
+        <p>指導教授：池秉聰 教授 ｜ 活動統籌：115 學年度首屆學生籌備組</p>
+        <p class="mt-0.5 text-xs text-champagne-light">謹以此專刊，紀念大學四年實證探索與師生共同成長的榮耀時刻</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // 6 個現場照片上傳圖框預設資料
+    const gallerySlots = [
+      { id: 'slot-opening', title: '開幕典禮與師長致詞', caption: 'B507 開幕典禮・主任與貴賓期勉' },
+      { id: 'slot-group', title: '全體師生與評審大合照', caption: '115 學年度頂石課程成果展全體合影' },
+      { id: 'slot-302g', title: '第一教室（B302G）發表實況', caption: '專題發表與產學評審深度交流' },
+      { id: 'slot-302f', title: '第二教室（B302F）發表實況', caption: '專題發表與計量實證問答現場' },
+      { id: 'slot-cert', title: '頒發評審感謝狀合影', caption: '感謝六位產學評審委員蒞臨指導' },
+      { id: 'slot-flower', title: '閉幕溫馨獻花致謝助教', caption: '感念黃怡鈴助教四年來的陪伴與辛勞' }
+    ];
+
+    // 融合兩份網站之完整 10 組專題資料庫（不含分數）
+    const mergedGroupsData = [
+      {
+        id: 1,
+        badge: "第 1 組",
+        sessionTag: "B302F 上半場",
+        title: "台灣電子商務市場結構與家計線上消費之所得彈性分析",
+        oralTitle: "電子商務市場結構與家庭消費行為之研究",
+        members: "劉家碩、張瑋哲、廖允嘉、丁唯庭、陳建勳",
+        dataMethod: "中研院 SRDA 114 年家庭收支調查（16,515 戶微觀資料）／ OLS、雙對數恩格爾曲線、White (HC1) 穩健標準誤、連續變數均值中心化（VIF 檢定）",
+        dimensions: ["econometrics", "variables", "policy", "presentation"],
+        dimensionLabels: ["計量方法修正", "資料來源與變數", "政策與商業轉譯", "簡報與表達"],
+        summary: {
+          background: "隨著網路科技普及，家庭日常消費日益依賴大型電商平台。本研究探討不同家庭條件、教育程度、高時間成本白領屬性與電子商務市場結構，如何影響家戶的消費水準與所得彈性。",
+          method: "採用 16,515 戶家庭收支調查進行雙對數迴歸分析與去平均數中心化處理；以「經常性消費支出」作為電子商務消費的代理變數，控制教育程度、六都城鄉差異及白領職業虛擬變數。",
+          findings: "家戶可支配所得彈性為 0.5701（顯著介於 0 與 1 之間，具日常必需品屬性）；白領虛擬變數與交互項在中心化前後皆不顯著；真正顯著提升消費水準的是「大專以上學歷」與「六都都會區物流便利性」。"
+        },
+        g302: [
+          { q: "「經常性消費」不一定透過網路完成，是否真的能代表電子商務消費？", a: "原始資料沒有明確區分線上消費與一般日常消費，因此只能使用經常性消費作為替代指標。", s: "經常性消費不等於電商消費，兩者須明確區分。未來應蒐集外送平台或網購平台的實際消費金額與使用頻率。" },
+          { q: "臺灣電商由少數大型平台主導，與市場上有 20 或 50 家業者競爭有何差別？", a: "研究觀察到許多家庭購買日用品時常使用大型電商平台，因此先從市場現況進行介紹。", s: "應加入市場集中度指標（如 HHI），分析集中程度與家庭消費水準的關係；讓題目、假說與模型彼此連結。" },
+          { q: "為何要對部分變數進行去平均數中心化？此處理對模型有什麼具體幫助？", a: "多重共線性檢定發現部分變數 VIF 較高，希望透過中心化降低共線性問題。", s: "中心化主要是改善「交互作用項」造成的多重共線性，應清楚說明哪些變數進行中心化及統計理由。" },
+          { q: "為什麼教育程度越高，家庭消費水準就會越高？兩者之間的經濟邏輯是什麼？", a: "教育程度較高者通常資訊取得能力較佳、較熟悉網購平台，消費選擇較多且容易比價。", s: "應結合文獻或經濟理論深入說明教育影響消費的機制（所得、偏好、資訊取得與決策）。" }
+        ],
+        f302: [
+          { q: "建議補充（行業分類細節）", a: "—", s: "目前將金融、專業科學技術服務等行業合併歸類，導致效果被稀釋；若將金融保險等高工時行業細分出來，應更能反映「為節省時間而網購」的經濟意義。" },
+          { q: "為何六都消費水準顯著高於非六都？哪個係數最具實質意義？", a: "—", s: "應將迴歸係數轉化為具體可感的經濟幅度（例如：可支配所得每增加 10,000 元，平均每月消費支出增加約多少元），提升商業決策說服力。" },
+          { q: "應變數是否真正與「電子商務」直接相關？", a: "我們原以「經常性消費」作為代理變數推論電商消費。", s: "建議強化題目與資料之對應性，或微調題目名稱以精準貼合實證變數。" }
+        ],
+        improvements: [
+          "細拆白領產業虛擬變數：將資通訊、金融保險、專業科學技術服務業拆分為三個獨立虛擬變數重新估計。",
+          "強化經濟金額換算：將所得彈性 0.5701 換算為具體邊際消費金額（所得每增加 1 萬元，每月消費增加幅度）。",
+          "強化代理變數論述或微調題目，確保研究問題與實證模型一致。",
+          "穩定台風與脫稿視覺化呈現，善用螢幕圖表引導敘事。"
+        ],
+        reviews: [
+          { reviewer: "池秉聰教授", strength: "運用家庭收支調查逾 1.6 萬戶大樣本估算所得彈性（0.5701），議題具實務價值。", suggestion: "因缺乏純線上消費明細而以經常性消費作為代理變數，建議調整題目名稱或強化代理變數合理性論述；恩格爾曲線文獻連結與彈性係數對電商定價之意涵可再深入闡述。" },
+          { reviewer: "劉恆禎執行長", strength: "樣本數充足，計量模型及相關統計檢定具有一定的完整性，值得肯定。", suggestion: "因變數為家戶整體消費支出且未將電商市場結構納入模型，尚不足以解釋線上消費行為；建議強化題目、變數與模型一致性。" },
+          { reviewer: "楊博傑教授", strength: "—", suggestion: "經常性消費與線上消費不同，應思考調整題目或釐清去均值中心化意義、教育與消費之關聯及文獻回顧定位。" },
+          { reviewer: "林亦珍教授", strength: "雙對數恩格爾曲線與所得彈性 0.5701 具量化性；教育及城鄉差異增加產業解釋力。", suggestion: "明確列出變數定義、單位與樣本篩選；補充異質變異、共線性及內生性處理，並把 0.5701 彈性轉成分級定價試算。" },
+          { reviewer: "呂宗宜總經理", strength: "摘要清楚標出所得彈性 0.57，雙對數設定、HC1 穩健標準誤、VIF 處理完整，H2 不顯著亦如實報告。", suggestion: "建議改用消費細項或線上消費資料，補上恩格爾曲線文獻，並逐篇回到原文核對參考文獻出處。" },
+          { reviewer: "廖仁傑教授", strength: "—", suggestion: "可以加強文獻回顧。" }
+        ]
+      },
+      {
+        id: 2,
+        badge: "第 2 組",
+        sessionTag: "B302F 上半場",
+        title: "外送專法上路後薪資及事故之實證分析",
+        oralTitle: "外送專法對外送員的影響",
+        members: "林韋廷、楊皓棠、陳奇揚、魏子翔、謝佳恩",
+        dataMethod: "組員親身跑單 27 週微觀紀錄（專法前 18 週 vs. 後 9 週）＋ 2020–2026 年 9 月臺北市官方 81 個月交通事故月資料 ／ 多元與簡單線性迴歸",
+        dimensions: ["econometrics", "variables", "policy"],
+        dimensionLabels: ["計量方法修正", "資料來源與變數", "政策與商業轉譯"],
+        summary: {
+          background: "探討 2026 年 7 月《外送專法》上路後，平台調整抽成與運費制度對外送員平均時薪、工時及臺北市外送交通事故之影響。",
+          method: "薪資與工時採週資料（R²=0.776），納入政策虛擬變數、下雨天、寒暑假及考試週；交通事故採月資料分析專法前後月均事故變化。",
+          findings: "專法後平均時薪由 157.9 元升至 239.2 元（迴歸淨增 85.47 元），平均工時由 9 小時降至 6 小時；臺北市每月外送事故減少約 50.9 件，惟後續受運費調漲與單量萎縮影響，時薪略有回落。"
+        },
+        g302: [
+          { q: "事故減少是否真的由專法造成？還是工時縮短、單量減少使發生機會自然降低？", a: "專法後保障提升、接單壓力減輕，降低危險駕駛行為。", s: "不能僅因政策實施後事故下降就直接歸因於專法，應控制工時與訂單量變化。" },
+          { q: "能否進一步計算「每 100 次外送」所發生的交通事故數量？", a: "曾向平台詢問訂單量數據，因商業機密未獲提供，故以官方公開事故數為主。", s: "未來應設法取得總訂單數或行駛總里程，改算每百次或每萬單事故率。" },
+          { q: "為何專法提高薪資保障後，部分時期平均收入反而出現下降？", a: "平台調漲費用與抽成導致訂單量減少，且非全職多平台接單。", s: "應明確區分「平均時薪」與「每週總收入」的差異，納入訂單量與平台抽成分析。" },
+          { q: "樣本數與等待接單時間是否影響平均時薪計算？", a: "組員非全職且只跑單一平台，將等待時間一併納入計算。", s: "應區分「實際接單時間」、「等待時間」與「總上線時間」。" }
+        ],
+        f302: [
+          { q: "交通事故迴歸模型的解釋力（R²）偏低，是否遺漏重要解釋變數？", a: "—", s: "建議強化變數篩選與模型診斷檢定，並加入長期趨勢項或一階差分處理。" },
+          { q: "專法實施後外送員「每週實際總收入」究竟有沒有增加？", a: "組員親身跑單經驗顯示，平台調整結構後每週實際總收入仍有增加。", s: "須同時檢驗事故數與實質總收入，才能驗證專法是否達成安全與所得雙贏。" }
+        ],
+        improvements: [
+          "精進事故數模型：改採「事故率（事故數÷訂單數）」或對月事故數取「一階差分」，分離專法真實淨效果。",
+          "補齊整體 F 檢定，並將「每週總實質收入」、「工時」、「行程費用」個別跑迴歸驗證。",
+          "納入跨平台（Uber Eats vs. foodpanda）薪資與補貼結構比較。"
+        ],
+        reviews: [
+          { reviewer: "池秉聰教授", strength: "結合組員親身跑單週資料與官方事故資料，問題意識鮮明、數據具原創性（時薪淨增 85.47 元）。", suggestion: "補齊其餘應變數之迴歸結果，並將交通事故件數改採「一階差分」排除長期下降趨勢。" },
+          { reviewer: "劉恆禎執行長", strength: "具時事性與政策價值，透過實際工作紀錄比較前後變化具實務意義。", suggestion: "樣本數較少，建議增加工時迴歸，並蒐集派單數、接單率及等單時間以區分供需影響。" },
+          { reviewer: "楊博傑教授", strength: "—", suggestion: "事故迴歸應控制長期趨勢、季節性與下雨天數；請釐清樣本週數定義及寒暑假薪資上升機制。" },
+          { reviewer: "林亦珍教授", strength: "問題清楚且提供具體時薪數據，能注意低基期與長期趨勢限制。", suggestion: "建議改用 DID 設計、以每萬單或每十萬工時事故率取代件數，並報告穩健標準誤。" },
+          { reviewer: "呂宗宜總經理", strength: "以第一手資料研究新上路專法，研究限制交代誠實。", suggestion: "建議加入週收入指標、趨勢項與診斷檢定，並以價格下限與數量配給解釋時薪與收入變化。" },
+          { reviewer: "廖仁傑教授", strength: "—", suggestion: "可以加強文獻回顧及實證解讀。" }
+        ]
+      },
+      {
+        id: 4,
+        badge: "第 4 組",
+        sessionTag: "B302F 上半場｜碩士級佳作",
+        title: "多重負債與個人信用風險：不同授信組合下的財務脆弱性分析",
+        oralTitle: "多重負債與個人信用風險：不同授信組合下的財務脆弱性分析",
+        members: "黃子宸、何之喬、朱珮瑄",
+        dataMethod: "聯徵中心 2012–2026 年資料庫（525 筆三大雙重負債組合；2021–2026 年前瞻違約率與信用評分）／ 雙向固定效果、Hansen 雙重門檻迴歸、SUR 聯立估計",
+        dimensions: ["econometrics", "variables", "policy"],
+        dimensionLabels: ["計量方法修正", "資料來源與變數", "政策與商業轉譯"],
+        summary: {
+          background: "探討升息、新青安與第七波信用管制下，不同貸款組合（房貸+信貸、房貸+車貸、信貸+車貸）之負債壓力、財務脆弱性門檻與跨市場風險外溢效果。",
+          method: "整合聯徵中心與 AREMOS 資料，運用雙向固定效果、Hansen 雙重門檻迴歸及 SUR 聯立模型進行系統性估計。",
+          findings: "負債槓桿深度（係數 59.474）而非借貸人數佔比才是脆弱主因；存在 67.52 倍與 117.60 倍月薪雙重警戒門檻；升息對無擔保信貸違約率衝擊為房貸 30 倍，印證「保房棄信」順序；信用評分下降能比違約率更早預警。"
+        },
+        g302: [
+          { q: "自營業者收入無法透過平均月薪準確衡量，是否產生落差？", a: "受限於聯徵中心資料，以最接近的平均月薪作為替代指標。", s: "未來若能取得完整所得資料可進一步提升償債壓力衡量精準度。" },
+          { q: "貸款總額相同但期限不同（30年 vs 10年），月還款壓力不同。", a: "受限於資料無法確認個別借款人期限，列為研究限制。", s: "未來應納入貸款年限、每月應繳金額及還款期限。" },
+          { q: "升息變數是否有設定落後期？", a: "目前觀察當期月資料變化，尚未進一步測試多期落後。", s: "升息影響存在時間落差，建議設定落後一期或多期區分短長期衝擊。" }
+        ],
+        f302: [
+          { q: "如何辨別違約究竟是由哪一筆貸款引起的？", a: "聯徵僅提供分階段／單一類別加總統計，無法追蹤單一借款人違約順序。", s: "研究與銀行實務風控觀察高度一致！建議釐清滲透率存量/流量定義，並連結「世代同堂／跨代購屋」與房貸搭信貸議題，非常適合投稿學術期刊。" }
+        ],
+        improvements: [
+          "明確界定滲透率為「當期存量」或「新增流量」，並標註聯徵信用評分區間（200–800 分）。",
+          "執行新青安與第七波信用管制政策係數差異檢定（Wald Test）。",
+          "聚焦「世代同堂／跨代融資」微調標題，朝學術期刊投稿升級。"
+        ],
+        reviews: [
+          { reviewer: "池秉聰教授", strength: "整體表現最為突出，運用聯徵與 SUR 模型精準剖析槓桿深度與風險外溢，具高度金融監理洞察。", suggestion: "於敘述統計與實證解讀中標註聯徵信用評分區間（200–800 分），說明係數為原始分數增減。" },
+          { reviewer: "劉恆禎執行長", strength: "主題具金融實務及政策價值，資料與文獻完整並採多種計量模型。", suggestion: "留意共用分子造成之機械相關；分組門檻未達顯著處不宜直接作為預警依據。" },
+          { reviewer: "楊博傑教授", strength: "—", suggestion: "留意差分與水準值效應之解讀差異，完善動態設定說明。" },
+          { reviewer: "林亦珍教授", strength: "六項假說、Hansen 門檻、SUR 與 JCIC 整合，方法層次明顯高於基準。", suggestion: "報告門檻搜尋程序、bootstrap 信賴區間與替代門檻穩健性，並加入樣本外驗證。" },
+          { reviewer: "呂宗宜總經理", strength: "自建交叉授信滲透率具體呈現風險外溢，文獻格式一致、診斷完整。", suggestion: "改用不共用分子之依變數，政策建議聚焦顯著門檻，並換算「升息一碼的違約率變化」。" },
+          { reviewer: "廖仁傑教授", strength: "執行摘要與商業實務掌握非常好。", suggestion: "—" }
+        ]
+      },
+      {
+        id: 5,
+        badge: "第 5 組",
+        sessionTag: "B302F 上半場",
+        title: "美台利差與資金傳導機制實證研究",
+        oralTitle: "美台利差與資金傳導機制實證研究",
+        members: "黃冠峻、陳柏霖、洪承緯、邱聖傑、朱昱丞",
+        dataMethod: "2008–2026 年 9 月月資料（共 269 筆）／ 四變數符號限制 SVAR（美臺利差變動、外資買賣超、外幣存款佔 M2 比率、匯率變動率）＋ 六項外生控制變數",
+        dimensions: ["econometrics", "variables", "policy"],
+        dimensionLabels: ["計量方法修正", "資料來源與變數", "政策與商業轉譯"],
+        summary: {
+          background: "探討 2022–2023 年 Fed 升息擴大美臺利差期間，外資賣超臺股、外幣存款停泊與新臺幣貶值之間的動態傳導鏈。",
+          method: "進行單根、共整合與落後 6 期檢定，建立四變數 VAR 與符號限制 SVAR 模型剖析衝擊反應與變異數分解。",
+          findings: "僅「政策利差」可預測外資賣超；資金停泊外幣存款假說不成立（p=0.234）；臺幣衝擊首月貶值 0.29% 後次月消退，外資買賣超解釋 23.6% 匯率波動，遠高於利差之 4.6%。"
+        },
+        g302: [
+          { q: "外資賣超背後是否受美股、臺股及產業基本面影響？", a: "已納入國際情勢控制變數，主軸聚焦利差、資金流動與匯率關係。", s: "建議未來納入臺股、美股表現及地緣政治風險變數使模型更完整。" },
+          { q: "VAR/SVAR 設定是否預先限制了利差與外資買賣超之關係？", a: "主要希望觀察利差與外資買賣超對匯率的動態影響。", s: "應避免先驗預設限制變數關係，謹慎區分單向與雙向因果。" }
+        ],
+        f302: [
+          { q: "政策利差變數基準是否一致？", a: "—", s: "美國「聯邦基金有效利率」屬市場交易利率，臺灣「重貼現率」屬央行政策利率，建議臺灣端改採「金融業隔夜拆款利率」，達成市場面對市場面的精準對稱！" }
+        ],
+        improvements: [
+          "修正美臺短率變數對稱性：臺灣端改用「金融業同業隔夜拆款利率」。",
+          "補充國際收支經常帳出口商美元滯留與外資新臺幣交割帳戶制度討論。",
+          "納入央行外匯干預代理指標進行穩健性控制。"
+        ],
+        reviews: [
+          { reviewer: "池秉聰教授", strength: "採用四變數符號限制 SVAR 模型，方法學具難度且發現具市場參考價值。", suggestion: "補強 2022 年升息脈絡，明確列出落後 6 期資訊準則（AIC/BIC）依據。" },
+          { reviewer: "劉恆禎執行長", strength: "主題具國際金融與政策價值，資料與穩健性檢驗完整。", suggestion: "整體外幣存款未必反映外資短期資金停泊，建議強化代理變數合理性。" },
+          { reviewer: "楊博傑教授", strength: "—", suggestion: "外資賣超之新臺幣停泊於保管銀行帳戶而非外幣存款，須留意指標定義。" },
+          { reviewer: "林亦珍教授", strength: "269 期月資料、VAR(6) 與 SVAR 相當完整，誠實報告不支持之停泊假說。", suggestion: "補充結構斷點檢定、替代符號限制比較及樣本外預測回測。" },
+          { reviewer: "呂宗宜總經理", strength: "直接挑戰媒體常識，診斷完整且研究限制具洞見。", suggestion: "避險建議宜納入遠期換匯成本與央行干預影響。" },
+          { reviewer: "廖仁傑教授", strength: "—", suggestion: "（無額外書審紀錄）" }
+        ]
+      },
+      {
+        id: 6,
+        badge: "第 6 組",
+        sessionTag: "B302F 上半場",
+        title: "消費者物價指數與薪資關係的跨國實證比較：臺灣與澳洲",
+        oralTitle: "消費者物價指數與薪資關係 國內外比較-澳洲vs台灣",
+        members: "陳明佑、方煒捷、陳鎮中、翁羽辰、徐立宸、邱倢妤",
+        dataMethod: "臺灣主計總處與澳洲統計局（ABS），2015–2025 年（132 期）／ OLS 與 Newey-West HAC 穩健標準誤",
+        dimensions: ["econometrics", "variables"],
+        dimensionLabels: ["計量方法修正", "資料來源與變數"],
+        summary: {
+          background: "比較臺灣與澳洲之物價與薪資動態，檢驗購買力侵蝕假說與薪資成本推動通膨假說。",
+          method: "建構迴歸模型分析 CPI、名目薪資、實質薪資、失業率與勞動生產力之關係。",
+          findings: "兩國 CPI 上升皆壓縮實質薪資成長；澳洲 2022–2024 年名目薪資對 CPI 之成本轉嫁彈性高於臺灣，且勞動生產力與薪資連動差異反映分配機制不同。"
+        },
+        g302: [
+          { q: "澳洲實質薪資受通膨侵蝕程度是否大於臺灣？", a: "實證結果顯示澳洲實質薪資受物價上漲影響較大。", s: "建議進一步將彈性轉化為可比較之實質購買力金額變動。" },
+          { q: "澳洲季資料與臺灣月資料整合是否產生偏誤？", a: "受限於統計頻率，採資料整合方式進行分析。", s: "需妥善處理混頻整合偏誤，統一兩國資料頻率與指標定義。" }
+        ],
+        f302: [
+          { q: "模型一同時放入實質薪資與其組成變數（名目薪資、CPI）是否造成恆等式錯誤？", a: "—", s: "此為嚴重定義恆等式問題（R²=0.998），務必立即修正模型設定；另須重新核對文獻出處與表格數據一致性。" }
+        ],
+        improvements: [
+          "立即修正模型一之定義恆等式錯誤：改採實質薪資成長率對落後期通膨、失業率及生產力迴歸。",
+          "交代季轉月插補方法或改採統一季頻率，並納入臺灣油電平穩機制背景。",
+          "逐筆核對官方原始數據與文獻期刊出處，加強全組報告熟練度。"
+        ],
+        reviews: [
+          { reviewer: "池秉聰教授", strength: "跨國比較臺澳物價與薪資轉嫁彈性具一定構想。", suggestion: "模型一存在定義恆等式偏差，務必修正；建議納入 COVID-19 控制變數。" },
+          { reviewer: "劉恆禎執行長", strength: "主題具民生與政策價值，架構清楚。", suggestion: "統一兩國資料頻率，進行單根檢定並處理薪資與物價之雙向因果。" },
+          { reviewer: "楊博傑教授", strength: "—", suggestion: "請全面核對表 4.1 與圖表數據一致性，修正明顯矛盾處。" },
+          { reviewer: "林亦珍教授", strength: "臺澳比較具政策意義，能同時討論購買力與成本。", suggestion: "建議估計 ARDL bounds/ECM 分離長短期效果，統一基期。" },
+          { reviewer: "呂宗宜總經理", strength: "跨國比較有新意，生產力與薪資脫鉤具政策意涵。", suggestion: "刪除或重設模型 A，模型 B 改用差分或 ECM，並逐筆核對資料與文獻出處。" },
+          { reviewer: "廖仁傑教授", strength: "—", suggestion: "（無額外書審紀錄）" }
+        ]
+      },
+      {
+        id: 8,
+        badge: "第 8 組",
+        sessionTag: "B302G 下半場",
+        title: "國內住宿價格變動對國人亞洲出境旅遊人次之交叉價格彈性分析",
+        oralTitle: "國內住宿價格變動對國人亞洲出境旅遊人次之影響：交叉價格彈性分析",
+        members: "蔡沛吟、戴瑾嫻、梁詠淳、翁婉翎、陳湄潔、傅琬恬",
+        dataMethod: "2016–2025 年總體月資料（118 筆一階差分有效樣本）／ ADF & KPSS 單根檢定、一階差分雙對數 OLS ＋ Newey-West HAC",
+        dimensions: ["econometrics", "variables", "policy"],
+        dimensionLabels: ["計量方法修正", "資料來源與變數", "政策與商業轉譯"],
+        summary: {
+          background: "探討國旅住宿價格攀升下，國內外旅遊（亞洲五國：日、韓、中、泰、越）是否具有替代關係。",
+          method: "以一階差分雙對數模型估計交叉價格彈性，控制匯率、實質薪資、寒暑假、春節連假及邊境管制天數。",
+          findings: "一階差分交叉價格彈性達 2.8888（p=0.0037）；惟穩健性檢定排除邊境管制期間後係數轉為不顯著。"
+        },
+        g302: [
+          { q: "出境人次增加能否直接證明與國旅具「替代關係」？", a: "—", s: "須同步確認同期「國內旅遊人次」是否相對減少，才能證明替代關係。" },
+          { q: "出國多提前 1–3 個月訂票，應否加入價格落後期？", a: "—", s: "建議加入住宿價格落後 1–4 期變數，捕捉真實旅遊規劃時滯。" }
+        ],
+        f302: [
+          { q: "日圓大幅貶值與臺股大漲之財富效果如何納入考量？", a: "—", s: "建議改用「新臺幣兌日圓／韓元」雙邊匯率，並納入「加權股價指數報酬率」捕捉財富效果與相對旅費。" }
+        ],
+        improvements: [
+          "改用雙邊匯率（日圓、韓元）並納入臺股加權指數財富效果。",
+          "補充同期「國內旅遊人次」與國際航空票價指標，檢驗真實替代性。",
+          "嚴謹區分解封報復性反彈與常態價格彈性。"
+        ],
+        reviews: [
+          { reviewer: "池秉聰教授", strength: "雙對數模型探討觀光替代彈性（2.89%），切入點貼近民生。", suggestion: "請核對敘述統計表中春節與連假天數之原始編碼正確性。" },
+          { reviewer: "劉恆禎執行長", strength: "貼近觀光現況，診斷與穩健性分析嚴謹。", suggestion: "納入國外住宿與機票價格，並分期比較疫情前後彈性差異。" },
+          { reviewer: "楊博傑教授", strength: "—", suggestion: "正式迴歸式建議納入過去期住宿價格落後項，捕捉訂票規劃時滯。" },
+          { reviewer: "林亦珍教授", strength: "交叉價格彈性 2.8888 易於解讀，具平假日定價應用價值。", suggestion: "加入價格落後項、目的地分組與結構斷點檢定。" },
+          { reviewer: "呂宗宜總經理", strength: "誠實報告排除邊境管制期間後效果不顯著。", suggestion: "建立國內外相對價格變數，將彈性轉成住宿業者定價參考。" },
+          { reviewer: "廖仁傑教授", strength: "—", suggestion: "（無額外書審紀錄）" }
+        ]
+      },
+      {
+        id: 9,
+        badge: "第 9 組",
+        sessionTag: "B302G 下半場｜高度肯定投稿潛力",
+        title: "「有能力獨立」是否更幸福？經濟條件、成年子女與父母同住之主觀幸福感探討",
+        oralTitle: "有能力獨立，是否更幸福？經濟條件與成年子女和父母同住之幸福感探討",
+        members: "陳盈琪、周律綺、陳鈺縈、林岑恣、邱歆喬、謝琬瑩",
+        dataMethod: "2024 年臺灣家庭動態調查（PSFD，有效樣本 4,375 筆）／ Logit 邏輯斯迴歸、OLS 與交互作用項分析",
+        dimensions: ["variables", "policy"],
+        dimensionLabels: ["資料來源與變數", "政策與商業轉譯"],
+        summary: {
+          background: "探討成年子女經濟自主能力、與父母同住選擇及主觀幸福感之關聯。",
+          method: "運用 PSFD 2024 大樣本，採 Logit 與 OLS 雙模型並納入親子關係交互作用項。",
+          findings: "個人月收入越高、已婚者同住機率越低；單純「是否同住」對幸福感無顯著直接影響，真正關鍵為「親子關係」，且良好親子關係能有效緩衝同住壓力。"
+        },
+        g302: [
+          { q: "親子關係與幸福感是否可能存在雙向內生性？", a: "—", s: "建議審慎評估兩者因果方向與共同外在因素。" },
+          { q: "「是否與父母雙方同住」是否忽略單親家庭型態？", a: "受限於資料分類採用雙親同住標準。", s: "建議區分雙親同住、單親同住與獨立居住。" }
+        ],
+        f302: [
+          { q: "能否進一步區分「父母搬來」或「子女依附」及納入房價租金？", a: "—", s: "建議採用多元邏輯斯迴歸（Multinomial Logit）細分居住型態，並串接地區房價所得比與租金水準，連結居住正義政策，極具期刊投稿潛力！" }
+        ],
+        improvements: [
+          "善用 PSFD 細部家庭結構欄位（雙親／單親／未同住及住宅所有權人），改採 Multinomial Logit。",
+          "納入居住縣市房價所得比與租金指數控制及交互項。",
+          "補充年齡、性別、教育程度與健康狀況控制變數，準備學術期刊投稿。"
+        ],
+        reviews: [
+          { reviewer: "池秉聰教授", strength: "貼近當代家庭結構與高房價脈動，雙模型架構完成度極高。", suggestion: "補充剔除單親樣本之篩選邏輯及穩健性檢定。" },
+          { reviewer: "劉恆禎執行長", strength: "具家庭與幸福經濟學價值，文獻與架構完整。", suggestion: "納入年齡、性別、教育與父母健康等控制變數，呈現交互作用邊際效果。" },
+          { reviewer: "楊博傑教授", strength: "—", suggestion: "建議補齊年齡、性別、教育、健康狀況等控制變數。" },
+          { reviewer: "林亦珍教授", strength: "清楚指出親子關係關鍵性，避免將相關誤說成直接因果。", suggestion: "說明抽樣權重與量尺，使用有序 Logit 或穩健標準誤。" },
+          { reviewer: "呂宗宜總經理", strength: "假設與文獻逐一對應，交互作用圖示直觀。", suggestion: "限定雙親健在樣本、改進收入設定、使用穩健標準誤。" },
+          { reviewer: "廖仁傑教授", strength: "—", suggestion: "（無額外書審紀錄）" }
+        ]
+      },
+      {
+        id: 10,
+        badge: "第 10 組",
+        sessionTag: "B302G 下半場",
+        title: "重大國際事件衝擊下臺灣油價與民生物價之動態關聯分析（2020–2026）",
+        oralTitle: "重大國際事件衝擊下台灣油價與民生物價之關聯性分析：2020年至2026年",
+        members: "朱育麟、柯毓晟、陳韋辰、賴民訓、褚彥蓉、田育妮",
+        dataMethod: "2020 年 1 月至 2026 年 9 月（81 個月）／ ADF & 共整合、VECM、差分 VAR、脈衝反應函數（IRF）與 HAC 檢定",
+        dimensions: ["variables", "policy", "presentation"],
+        dimensionLabels: ["資料來源與變數", "政策與商業轉譯", "簡報與表達"],
+        summary: {
+          background: "檢驗 COVID-19 疫情、俄烏戰爭與中東衝突下，國際原油與國內 95 汽油對各類 CPI 之動態傳導與政府油價平穩吸收效果。",
+          method: "建構 VAR/VECM 動態模型與 12 個月脈衝反應函數（IRF），並採 Holm 多重比較校正與 Bootstrap 區間。",
+          findings: "汽油對總 CPI、食物類與交通類（0.0935）具正向落後一期傳導，對外食費不顯著；油價平穩吸收措施具短期緩衝效果。"
+        },
+        g302: [
+          { q: "政府油價平穩機制如何運作？", a: "每週依國際油價調整公式與條件決定吸收比例。", s: "應在論文中清楚交代每週公式與計算規則。" },
+          { q: "為何交通類 IRF 第 3–5 個月轉為負值？", a: "可能與政策變化、交通工具或模型設定有關。", s: "須澈底理解動態反應圖意義並檢查模型設定與資料。" }
+        ],
+        f302: [
+          { q: "外食與民生物價主要受「柴油」貨運影響而非「95 汽油」，且能否換算家戶月支出？", a: "每週油價吸收約介於每公升 1–2 元。", s: "建議增列超級柴油價格做穩健性對照，並將係數換算為「家戶每月多花金額」與「中油年度平穩總預算」。" }
+        ],
+        improvements: [
+          "增列「超級柴油」價格變數做食物與外食費 CPI 穩健性對照。",
+          "量化換算「一般家庭每月實際多花金額」與「中油年度吸收總規模」。",
+          "全面重製高解析度統計表格，刪除原始軟體截圖。"
+        ],
+        reviews: [
+          { reviewer: "池秉聰教授", strength: "時間序列分析架構完整，追蹤近年重大國際事件動態。", suggestion: "深入解釋交通類 IRF 第 3–5 個月負向反應機制，收斂結論篇幅。" },
+          { reviewer: "劉恆禎執行長", strength: "具實務與政策價值，實證解讀謹慎。", suggestion: "建議延長研究期間，增加排除能源 CPI 之核心分析。" },
+          { reviewer: "楊博傑教授", strength: "—", suggestion: "檢視動態模型負向反應合理性，強化政策推論價值。" },
+          { reviewer: "林亦珍教授", strength: "VAR/VECM 與 Cholesky 脈衝反應支持動態解讀。", suggestion: "補充替代排序、bootstrap 信賴區間與反事實情境分析。" },
+          { reviewer: "呂宗宜總經理", strength: "主動界定條件關聯而非因果，採 Holm 校正與誠實檢驗。", suggestion: "改以國際油價為衝擊、國內油價為中介，並重製清晰統計表。" },
+          { reviewer: "廖仁傑教授", strength: "—", suggestion: "（無額外書審紀錄）" }
+        ]
+      },
+      {
+        id: 11,
+        badge: "第 11 組",
+        sessionTag: "B302G 下半場｜資料蒐集極具深度",
+        title: "國際原油價格對臺灣油品產業獲利與零售價格之影響——中油與台塑化比較",
+        oralTitle: "國際原油價格對台灣油品產業獲利與零售價格之影響",
+        members: "施姵辰、徐筱涵、張以辰、何家溏",
+        dataMethod: "2020–2026 年 357 週週資料 ＋ 2016–2025 年財報與立法院預算中心報告 ／ 週頻 OLS ＋ Newey-West HAC、跨公司檢定與不對稱檢定",
+        dimensions: ["variables", "policy"],
+        dimensionLabels: ["資料來源與變數", "政策與商業轉譯"],
+        summary: {
+          background: "探討中油與台塑化面對相同國際原油與牌價，為何累計營業利益相差逾 3,735 億元。",
+          method: "結合財報分析（內外銷比重：中油內銷 69.8% vs 台塑化 24.3%）與 357 週油價傳導迴歸分析。",
+          findings: "兩家公司零售價傳導斜率無顯著差異（p=0.895）、無顯著不對稱定價；獲利巨幅落差主要源於中油高內銷佔比與政策性成本吸收任務。"
+        },
+        g302: [
+          { q: "研究應聚焦「價格傳導」或「企業獲利差異」？", a: "確認迴歸依變數為國內零售油價週變動率。", s: "建議將核心重心轉向「營運結構、內外銷比例與政策任務成本拆解」。" }
+        ],
+        f302: [
+          { q: "能否拆分中油「油品」與「天然氣」虧損，並釐清 5,500 億未調整差額歸屬？", a: "—", s: "調閱立法院預算中心報告極具深度！建議拆分部門損益、還原無平穩機制效率，並釐清 5,500 億差額財務歸屬。" }
+        ],
+        improvements: [
+          "拆解中油「油品」與「天然氣（LNG）」事業部損益，使與台塑化比較基準更精確。",
+          "還原「無平穩機制」下兩家公司常態營業利益率差異。",
+          "釐清 5,500 億元未調整差額之財務歸屬與定價溢出效果。"
+        ],
+        reviews: [
+          { reviewer: "池秉聰教授", strength: "結合 7D3B 迴歸與財報結構，清晰點出政策吸收與內外銷影響。", suggestion: "政策建言宜收斂至「政策性任務與商業績效分離揭露」。" },
+          { reviewer: "劉恆禎執行長", strength: "具產業經濟與商業實務價值，文獻整理完整。", suggestion: "增加季度與部門別財務資料，納入煉油價差與庫存損益變數。" },
+          { reviewer: "楊博傑教授", strength: "—", suggestion: "研究重心宜由已知公式約束之零售價轉回財報部門損益拆解。" },
+          { reviewer: "林亦珍教授", strength: "357 筆週資料區分牌價同步與獲利差異來源，投資意義明確。", suggestion: "採用一致頻率並拆分原油、煉製、運輸與政策吸收成本。" },
+          { reviewer: "呂宗宜總經理", strength: "論證主線清楚且突破常識，係數全數轉為元／公升對照理論值。", suggestion: "以部門別資訊拆分油品與天然氣損益，補充國營事業政策負擔文獻。" },
+          { reviewer: "廖仁傑教授", strength: "—", suggestion: "（無額外書審紀錄）" }
+        ]
+      },
+      {
+        id: 12,
+        badge: "第 12 組",
+        sessionTag: "B302G 下半場｜跨海遠距連線發表",
+        title: "青少年數位素養養成：家庭社經背景與父母數位教養之階層迴歸分析",
+        oralTitle: "青少年數位養成追蹤之家庭背景分析",
+        members: "陳韋翰、秦國禎、陳柏諺、孫靖淳、陳璟辰（含美國遠距視訊連線組員）",
+        dataMethod: "中研院「臺灣數位世代青少年成長歷程追蹤研究」（8,800+ 筆樣本）／ 兩階段階層迴歸（OLS）、標準化係數比較",
+        dimensions: ["econometrics", "variables", "policy", "presentation"],
+        dimensionLabels: ["計量方法修正", "資料來源與變數", "政策與商業轉譯", "簡報與表達"],
+        summary: {
+          background: "檢驗「生生用平板」普及後，家庭社經地位、父母日常參與及數位教養對青少年資訊判讀素養之影響。",
+          method: "採兩階段階層迴歸分析與標準化係數比較不同量表之相對影響力。",
+          findings: "「一般父母參與（0.17）」影響力為「主觀社經地位（0.06）」三倍以上，其次為「父母數位教養（0.10）」；城鄉區域係數不顯著。"
+        },
+        g302: [
+          { q: "R² 約 0.07 代表尚有哪些重要外部變數未納入？", a: "未來可加入同儕影響與青少年社交狀態。", s: "建議擴充同儕、學校環境與教養方式細分變數以提升解釋力。" },
+          { q: "父母參與影響力大於社經地位的機制為何？", a: "透過陪伴查詢與辨別真偽提升孩子資訊判斷能力。", s: "應深化家庭陪伴轉化為素養的經濟與行為解釋。" }
+        ],
+        f302: [
+          { q: "自評問卷主觀偏誤與平板政策因果邊界如何處理？", a: "—", s: "建議以客觀「父母學歷／職業」取代青少年自評社經地位，並審慎界定政策建議邊界，避免過度推論停止硬體補助。" }
+        ],
+        improvements: [
+          "以客觀父母學歷、職業取代青少年自評社經地位，降低主觀誤差。",
+          "擴充每日網路使用時間、同儕互動與學業表現等控制變數提升 R²。",
+          "修正政策推論邊界，聚焦家庭軟體陪伴之邊際效益，並重製精簡階層迴歸表。"
+        ],
+        reviews: [
+          { reviewer: "池秉聰教授", strength: "逾 8,800 筆樣本階層迴歸揭示父母參與大於社經背景，具教育政策價值。", suggestion: "確實釐清數位發展區域分類、各量表分數區間與精準年齡層。" },
+          { reviewer: "劉恆禎執行長", strength: "具時代性與教育政策價值，資料來源優良。", suggestion: "增加量表信效度檢驗與社經×教養交互作用分析。" },
+          { reviewer: "楊博傑教授", strength: "—", suggestion: "統一教養拆分前後邏輯，加入社經×數位教養交互作用項。" },
+          { reviewer: "林亦珍教授", strength: "適合檢驗家庭背景增值效果，連結教育實務。", suggestion: "報告每階層 ΔR²、群聚標準誤與替代量尺穩健性。" },
+          { reviewer: "呂宗宜總經理", strength: "貼近數位學習痛點，R² 偏低時解讀分寸得當。", suggestion: "改用群聚標準誤或多層次模型，並以邊際效益重寫政策建議。" },
+          { reviewer: "廖仁傑教授", strength: "—", suggestion: "（無額外書審紀錄）" }
+        ]
+      }
+    ];
+
+    let currentDimension = 'all';
+
+    // 渲染現場影像典藏 6 個上傳圖框
+    function renderGallery() {
+      const grid = document.getElementById('galleryGrid');
+      grid.innerHTML = gallerySlots.map(slot => `
+        <div class="print-avoid-break bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+          <div
+            id="drop-${slot.id}"
+            onclick="document.getElementById('input-${slot.id}').click()"
+            ondragover="handleDragOver(event, '${slot.id}')"
+            ondragleave="handleDragLeave(event, '${slot.id}')"
+            ondrop="handleDrop(event, '${slot.id}')"
+            class="photo-slot photo-slot-empty relative h-52 bg-parchment border-b-2 border-dashed border-champagne-border flex flex-col items-center justify-center cursor-pointer hover:bg-champagne-soft/40 transition overflow-hidden group"
+          >
+            <input type="file" id="input-${slot.id}" accept="image/*" class="hidden" onchange="handleFileSelect(event, '${slot.id}')" />
+            <img id="img-${slot.id}" src="" alt="${slot.title}" class="hidden w-full h-full object-cover" />
+            <div id="placeholder-${slot.id}" class="text-center px-4 space-y-1.5">
+              <svg class="w-8 h-8 mx-auto text-champagne/80 group-hover:scale-110 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+              <p class="text-xs font-semibold text-navy">點擊或拖曳上傳照片</p>
+              <p class="text-[11px] text-slate-400">${slot.title}</p>
+            </div>
+            <button type="button" id="clear-${slot.id}" onclick="clearPhoto(event, '${slot.id}')" class="hidden no-print absolute top-2 right-2 bg-navy/80 hover:bg-rose-700 text-white rounded-full p-1.5 shadow transition" title="移除照片">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+          </div>
+          <div class="p-3.5 bg-white">
+            <div class="text-[11px] font-bold text-champagne uppercase tracking-wider mb-1">${slot.title}</div>
+            <input type="text" value="${slot.caption}" class="caption-input w-full text-xs sm:text-sm text-navy font-medium border border-slate-200 rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-navy" placeholder="輸入圖說..." />
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function handleFileSelect(event, slotId) {
+      const file = event.target.files[0];
+      if (file) loadImageToSlot(file, slotId);
+    }
+
+    function handleDragOver(event, slotId) {
+      event.preventDefault();
+      document.getElementById(`drop-${slotId}`).classList.add('drag-over');
+    }
+
+    function handleDragLeave(event, slotId) {
+      document.getElementById(`drop-${slotId}`).classList.remove('drag-over');
+    }
+
+    function handleDrop(event, slotId) {
+      event.preventDefault();
+      document.getElementById(`drop-${slotId}`).classList.remove('drag-over');
+      const file = event.dataTransfer.files[0];
+      if (file && file.type.startsWith('image/')) {
+        loadImageToSlot(file, slotId);
+      }
+    }
+
+    function loadImageToSlot(file, slotId) {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = document.getElementById(`img-${slotId}`);
+        const placeholder = document.getElementById(`placeholder-${slotId}`);
+        const clearBtn = document.getElementById(`clear-${slotId}`);
+        const dropZone = document.getElementById(`drop-${slotId}`);
+        img.src = e.target.result;
+        img.classList.remove('hidden');
+        placeholder.classList.add('hidden');
+        clearBtn.classList.remove('hidden');
+        dropZone.classList.remove('photo-slot-empty', 'border-dashed');
+        showToast('照片已載入紀念專刊版面！');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearPhoto(event, slotId) {
+      event.stopPropagation();
+      const img = document.getElementById(`img-${slotId}`);
+      const placeholder = document.getElementById(`placeholder-${slotId}`);
+      const clearBtn = document.getElementById(`clear-${slotId}`);
+      const input = document.getElementById(`input-${slotId}`);
+      const dropZone = document.getElementById(`drop-${slotId}`);
+      img.src = '';
+      img.classList.add('hidden');
+      placeholder.classList.remove('hidden');
+      clearBtn.classList.add('hidden');
+      input.value = '';
+      dropZone.classList.add('photo-slot-empty', 'border-dashed');
+    }
+
+    // 渲染第三幕快捷導覽連結與組別跳轉列
+    function renderQuickLinks() {
+      const act3 = document.getElementById('act3Links');
+      act3.innerHTML = mergedGroupsData.map(g => `
+        <a href="#group-${g.id}" class="p-3.5 rounded-xl bg-parchment hover:bg-champagne-soft/60 border border-slate-200 transition flex items-start justify-between gap-2">
+          <div>
+            <span class="font-bold text-navy">${g.badge}｜${g.title}</span>
+            <p class="text-xs text-slate-500 mt-1">${g.sessionTag}</p>
+          </div>
+          <span class="text-champagne text-xs font-bold shrink-0">查看 →</span>
+        </a>
+      `).join('');
+
+      const jumpBar = document.getElementById('groupJumpBar');
+      jumpBar.innerHTML = `<span class="text-xs font-bold text-slate-500 shrink-0 mr-1">快速跳轉：</span>` +
+        mergedGroupsData.map(g => `
+          <a href="#group-${g.id}" class="shrink-0 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-navy hover:text-white text-slate-700 text-xs font-semibold transition">${g.badge}</a>
+        `).join('');
+    }
+
+    // 渲染 Q&A 列表
+    function renderQAList(items, accent) {
+      const borderClass = accent === 'amber' ? 'border-l-amber-500' : 'border-l-sky-600';
+      const badgeClass = accent === 'amber' ? 'bg-amber-100 text-amber-800 border-amber-200' : 'bg-sky-100 text-sky-800 border-sky-200';
+      return items.map((item, idx) => `
+        <div class="print-avoid-break bg-parchment border border-slate-200 border-l-4 ${borderClass} rounded-xl p-3.5 space-y-2 text-xs sm:text-sm">
+          <div class="flex items-start gap-2">
+            <span class="shrink-0 inline-flex items-center justify-center w-5 h-5 rounded-full text-[11px] font-bold border ${badgeClass}">${idx + 1}</span>
+            <p class="font-semibold text-navy leading-relaxed">${item.q}</p>
+          </div>
+          ${item.a && item.a !== '—' ? `<p class="pl-7 text-slate-700 leading-relaxed"><strong class="text-navy">組別回應：</strong>${item.a}</p>` : ''}
+          <p class="pl-7 text-slate-700 leading-relaxed bg-white/80 rounded-lg p-2.5 border border-slate-200/70"><strong class="text-navy">評審建議：</strong>${item.s}</p>
+        </div>
+      `).join('');
+    }
+
+    // 渲染 10 組專題完整卡片
+    function renderGroups() {
+      const container = document.getElementById('groupsContainer');
+      const emptyState = document.getElementById('emptyState');
+      const keyword = document.getElementById('searchInput').value.trim().toLowerCase();
+
+      container.innerHTML = '';
+      let visibleCount = 0;
+
+      mergedGroupsData.forEach(g => {
+        const matchDim = currentDimension === 'all' || g.dimensions.includes(currentDimension);
+        const matchKeyword = !keyword || JSON.stringify(g).toLowerCase().includes(keyword);
+
+        if (!matchDim || !matchKeyword) return;
+        visibleCount++;
+
+        const dimBadges = g.dimensionLabels.map(l => `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-parchment-warm text-slate-700 border border-slate-200">${l}</span>`).join('');
+        const slotId = `slot-group-${g.id}`;
+
+        const card = document.createElement('article');
+        card.id = `group-${g.id}`;
+        card.className = 'group-card scroll-mt-24 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden';
+
+        card.innerHTML = `
+          <div class="p-5 sm:p-6">
+            <div class="flex flex-wrap items-start justify-between gap-3 mb-3">
+              <div class="space-y-1.5">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-3 py-1 rounded-lg bg-navy text-white text-xs font-bold">${g.badge}</span>
+                  <span class="px-2.5 py-0.5 rounded-md bg-champagne-soft text-champagne border border-champagne-border text-xs font-semibold">${g.sessionTag}</span>
+                  <span class="text-xs text-slate-500 font-medium">組員：${g.members}</span>
+                </div>
+                <h3 class="font-serif text-lg sm:text-xl font-bold text-navy leading-snug">${g.title}</h3>
+              </div>
+              <div class="flex flex-wrap gap-1.5 no-print">${dimBadges}</div>
+            </div>
+
+            <div class="bg-slate-50 rounded-xl px-3.5 py-2.5 text-xs text-slate-600 border border-slate-100 mb-4">
+              <strong class="text-navy">資料與計量方法：</strong>${g.dataMethod}
+            </div>
+
+            <!-- A：專題重點 -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-4">
+              <div class="bg-parchment border border-slate-200/80 rounded-xl p-3.5 text-xs sm:text-sm">
+                <div class="text-[11px] font-bold text-navy uppercase tracking-wider mb-1">研究背景與動機</div>
+                <p class="text-slate-700 leading-relaxed">${g.summary.background}</p>
+              </div>
+              <div class="bg-parchment border border-slate-200/80 rounded-xl p-3.5 text-xs sm:text-sm">
+                <div class="text-[11px] font-bold text-navy uppercase tracking-wider mb-1">研究方法與變數</div>
+                <p class="text-slate-700 leading-relaxed">${g.summary.method}</p>
+              </div>
+              <div class="bg-parchment border border-slate-200/80 rounded-xl p-3.5 text-xs sm:text-sm">
+                <div class="text-[11px] font-bold text-navy uppercase tracking-wider mb-1">主要研究發現</div>
+                <p class="text-slate-700 leading-relaxed">${g.summary.findings}</p>
+              </div>
+            </div>
+
+            <!-- 展開/收合與複製 -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-100 no-print">
+              <button onclick="toggleCardDetails(${g.id})" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-navy hover:text-champagne transition cursor-pointer">
+                <span id="btn-text-${g.id}">展開雙場次 Q&amp;A、書審評語與上傳照片框</span>
+                <svg id="btn-icon-${g.id}" class="w-4 h-4 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+              </button>
+              <button onclick="copyGroupAdvice(${g.id})" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-champagne-soft/80 hover:bg-champagne-soft text-navy border border-champagne-border text-xs font-semibold transition cursor-pointer">
+                一鍵複製本組改善建議
+              </button>
+            </div>
+
+            <!-- 可折疊詳細內容 -->
+            <div id="details-${g.id}" class="group-details hidden mt-5 pt-5 border-t border-dashed border-slate-200 space-y-6">
+
+              <!-- 該組專屬現場照片上傳框 -->
+              <div class="print-avoid-break">
+                <div
+                  id="drop-${slotId}"
+                  onclick="document.getElementById('input-${slotId}').click()"
+                  ondragover="handleDragOver(event, '${slotId}')"
+                  ondragleave="handleDragLeave(event, '${slotId}')"
+                  ondrop="handleDrop(event, '${slotId}')"
+                  class="photo-slot photo-slot-empty relative h-44 sm:h-52 rounded-xl bg-parchment border-2 border-dashed border-champagne-border flex flex-col items-center justify-center cursor-pointer hover:bg-champagne-soft/40 transition overflow-hidden"
+                >
+                  <input type="file" id="input-${slotId}" accept="image/*" class="hidden" onchange="handleFileSelect(event, '${slotId}')" />
+                  <img id="img-${slotId}" src="" alt="${g.badge} 發表照片" class="hidden w-full h-full object-cover" />
+                  <div id="placeholder-${slotId}" class="text-center px-4">
+                    <p class="text-xs sm:text-sm font-semibold text-navy">點擊或拖曳上傳「${g.badge}」現場發表照片</p>
+                    <p class="text-[11px] text-slate-400 mt-0.5">列印輸出為專刊時將自動排版顯示</p>
+                  </div>
+                  <button type="button" id="clear-${slotId}" onclick="clearPhoto(event, '${slotId}')" class="hidden no-print absolute top-2 right-2 bg-navy/80 hover:bg-rose-700 text-white rounded-full p-1.5 shadow transition" title="移除照片">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- B & C：雙場次 Q&A -->
+              <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                <div class="space-y-2.5">
+                  <h4 class="font-serif font-bold text-navy text-sm sm:text-base flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+                    第一教室（302G）口頭發表 Q&amp;A
+                  </h4>
+                  <div class="space-y-2.5">${renderQAList(g.g302, 'amber')}</div>
+                </div>
+                <div class="space-y-2.5">
+                  <h4 class="font-serif font-bold text-navy text-sm sm:text-base flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-sky-600"></span>
+                    第二教室（302F）口頭發表 Q&amp;A
+                  </h4>
+                  <div class="space-y-2.5">${renderQAList(g.f302, 'sky')}</div>
+                </div>
+              </div>
+
+              <!-- 論文精進與改善參考 -->
+              <div class="print-avoid-break bg-navy/[0.03] rounded-xl p-4 sm:p-5 border border-navy/10">
+                <h4 class="font-serif font-bold text-navy text-sm sm:text-base mb-2.5 flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-champagne"></span>
+                  論文精進與改善參考方向
+                </h4>
+                <ul class="space-y-2 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                  ${g.improvements.map(item => `<li class="flex items-start gap-2"><span class="text-champagne font-bold">✦</span><span>${item}</span></li>`).join('')}
+                </ul>
+              </div>
+
+              <!-- D：書審評語總表 -->
+              <div class="print-avoid-break">
+                <h4 class="font-serif font-bold text-navy text-sm sm:text-base mb-3 flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-navy"></span>
+                  第一階段書面審查評語與建議統整（6 位委員・不含分數）
+                </h4>
+                <div class="overflow-x-auto border border-slate-200 rounded-xl">
+                  <table class="min-w-full divide-y divide-slate-200 text-xs sm:text-sm">
+                    <thead class="bg-navy text-white">
+                      <tr>
+                        <th class="px-3.5 py-2.5 text-left font-bold whitespace-nowrap w-32">評審委員</th>
+                        <th class="px-3.5 py-2.5 text-left font-bold md:w-2/5">肯定與亮點</th>
+                        <th class="px-3.5 py-2.5 text-left font-bold md:w-3/5">問題與修改建議</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200 bg-white">
+                      ${g.reviews.map(r => `
+                        <tr>
+                          <td class="px-3.5 py-2.5 align-top font-bold text-navy whitespace-nowrap">${r.reviewer}</td>
+                          <td class="px-3.5 py-2.5 align-top text-slate-700 leading-relaxed">${r.strength}</td>
+                          <td class="px-3.5 py-2.5 align-top text-slate-700 leading-relaxed">${r.suggestion}</td>
+                        </tr>
+                      `).join('')}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      emptyState.classList.toggle('hidden', visibleCount > 0);
+    }
+
+    function switchTab(tabId, btn) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(tabId).classList.remove('hidden');
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.classList.remove('bg-navy', 'text-white', 'shadow-sm');
+        b.classList.add('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+      });
+      btn.classList.remove('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+      btn.classList.add('bg-navy', 'text-white', 'shadow-sm');
+    }
+
+    function setDimensionFilter(dim, btn) {
+      currentDimension = dim;
+      document.querySelectorAll('.dim-btn').forEach(b => {
+        b.classList.remove('bg-navy', 'text-white');
+        b.classList.add('bg-parchment', 'text-slate-700', 'border', 'border-slate-200');
+      });
+      btn.classList.remove('bg-parchment', 'text-slate-700', 'border', 'border-slate-200');
+      btn.classList.add('bg-navy', 'text-white');
+      renderGroups();
+    }
+
+    function filterGroups() { renderGroups(); }
+
+    function toggleCardDetails(id) {
+      const details = document.getElementById(`details-${id}`);
+      const btnText = document.getElementById(`btn-text-${id}`);
+      const btnIcon = document.getElementById(`btn-icon-${id}`);
+      const isHidden = details.classList.contains('hidden');
+      details.classList.toggle('hidden', !isHidden);
+      btnText.textContent = isHidden ? '收合詳細內容' : '展開雙場次 Q&A、書審評語與上傳照片框';
+      btnIcon.classList.toggle('rotate-180', isHidden);
+    }
+
+    function toggleAllDetails(expand) {
+      mergedGroupsData.forEach(g => {
+        const details = document.getElementById(`details-${g.id}`);
+        const btnText = document.getElementById(`btn-text-${g.id}`);
+        const btnIcon = document.getElementById(`btn-icon-${g.id}`);
+        if (!details) return;
+        details.classList.toggle('hidden', !expand);
+        btnText.textContent = expand ? '收合詳細內容' : '展開雙場次 Q&A、書審評語與上傳照片框';
+        btnIcon.classList.toggle('rotate-180', expand);
+      });
+    }
+
+    function copyGroupAdvice(id) {
+      const g = mergedGroupsData.find(x => x.id === id);
+      if (!g) return;
+      const text = `【淡江大學 115學年度經濟學系頂石課程成果展－改善參考】\n組別：${g.badge}\n專題：${g.title}\n\n` +
+        g.improvements.map((item, i) => `${i + 1}. ${item}`).join('\n');
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(`已複製「${g.badge}」改善參考清單！`);
+      } catch (e) {
+        showToast('複製失敗，請手動選取');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function prepareAndPrint() {
+      toggleAllDetails(true);
+      setTimeout(() => { window.print(); }, 250);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.remove('translate-y-4', 'opacity-0'), 10);
+      setTimeout(() => {
+        toast.classList.add('translate-y-4', 'opacity-0');
+        setTimeout(() => toast.classList.add('hidden'), 300);
+      }, 2400);
+    }
+
+    window.addEventListener('scroll', () => {
+      document.getElementById('backToTopBtn').classList.toggle('hidden', window.scrollY < 400);
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderGallery();
+      renderQuickLinks();
+      renderGroups();
+    });
+  </script>
+</body>
+</html>
