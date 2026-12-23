@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>115學年度 產業分析實作｜頒獎典禮與活動組成果回顧</title>
+  <style>
+    :root {
+      --bg: #f8f7f4;
+      --surface: #ffffff;
+      --surface-alt: #f1efe9;
+      --text: #1f2937;
+      --muted: #5b6472;
+      --accent: #1e3a5f;
+      --accent-light: #e8eef5;
+      --gold: #b58900;
+      --gold-bg: #fdf8e7;
+      --silver: #5c6b7a;
+      --silver-bg: #f1f5f9;
+      --bronze: #9c5a2d;
+      --bronze-bg: #fcf2eb;
+      --border: #e2dfd7;
+      --radius: 14px;
+      --shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Hero Header */
+    header.hero {
+      background: linear-gradient(135deg, #162b47 0%, #244775 100%);
+      color: #ffffff;
+      padding: 64px 24px 56px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header.hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 80% 20%, rgba(255, 215, 110, 0.14), transparent 50%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .badge-top {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      font-size: 0.9rem;
+      letter-spacing: 0.06em;
+      margin-bottom: 18px;
+    }
+
+    header.hero h1 {
+      font-size: clamp(1.9rem, 4vw, 2.7rem);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      margin-bottom: 14px;
+    }
+
+    header.hero p.subtitle {
+      font-size: 1.08rem;
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1024px;
+      margin: -28px auto 64px;
+      padding: 0 20px;
+      position: relative;
+      z-index: 2;
+    }
+
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px 36px 40px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      border-bottom: 2px solid var(--surface-alt);
+      padding-bottom: 14px;
+      margin-bottom: 26px;
+    }
+
+    .section-header .num {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-light);
+      padding: 3px 10px;
+      border-radius: 6px;
+      letter-spacing: 0.05em;
+    }
+
+    .section-header h2 {
+      font-size: 1.45rem;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Awards Cards */
+    .awards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .award-card {
+      border-radius: 12px;
+      padding: 24px 22px;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .award-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.08);
+    }
+
+    .award-card.rank-1 {
+      background: var(--gold-bg);
+      border-color: #e6cf7a;
+    }
+
+    .award-card.rank-2 {
+      background: var(--silver-bg);
+      border-color: #cbd5e1;
+    }
+
+    .award-card.rank-3 {
+      background: var(--bronze-bg);
+      border-color: #e2be9e;
+    }
+
+    .rank-tag {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      width: fit-content;
+    }
+
+    .rank-1 .rank-tag { background: var(--gold); color: #fff; }
+    .rank-2 .rank-tag { background: var(--silver); color: #fff; }
+    .rank-3 .rank-tag { background: var(--bronze); color: #fff; }
+
+    .award-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+      color: #111827;
+    }
+
+    .award-card .topic {
+      font-size: 0.96rem;
+      color: #374151;
+      margin-bottom: 14px;
+      font-weight: 500;
+    }
+
+    .award-card .members {
+      font-size: 0.88rem;
+      color: var(--muted);
+      border-top: 1px dashed rgba(0, 0, 0, 0.12);
+      padding-top: 10px;
+    }
+
+    /* Callout / Teacher Message */
+    .quote-box {
+      background: var(--accent-light);
+      border-left: 5px solid var(--accent);
+      padding: 22px 26px;
+      border-radius: 0 12px 12px 0;
+      margin: 20px 0 24px;
+      font-size: 1.03rem;
+      color: #1e293b;
+    }
+
+    .quote-box strong {
+      color: var(--accent);
+    }
+
+    .action-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .action-item {
+      background: var(--surface-alt);
+      border-radius: 10px;
+      padding: 16px 18px;
+      border: 1px solid var(--border);
+    }
+
+    .action-item h4 {
+      font-size: 0.98rem;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .action-item p {
+      font-size: 0.9rem;
+      color: #374151;
+    }
+
+    /* Team Grid */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .team-card {
+      background: #fafafa;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+    }
+
+    .team-card .role {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 4px;
+      letter-spacing: 0.03em;
+    }
+
+    .team-card .name {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .team-card p {
+      font-size: 0.89rem;
+      color: var(--muted);
+    }
+
+    /* Timeline */
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .timeline-step {
+      background: var(--surface-alt);
+      padding: 16px 18px;
+      border-radius: 10px;
+      border-top: 4px solid var(--accent);
+    }
+
+    .timeline-step .step-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .timeline-step h4 {
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    .timeline-step p {
+      font-size: 0.88rem;
+      color: #4b5563;
+    }
+
+    /* Reflections */
+    .reflections {
+      display: grid;
+      gap: 16px;
+    }
+
+    .reflection-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 22px;
+      background: #fdfcfa;
+    }
+
+    .reflection-item .speaker {
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 0.96rem;
+      margin-bottom: 6px;
+    }
+
+    .reflection-item p {
+      font-size: 0.93rem;
+      color: #374151;
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 20px 44px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 640px) {
+      section { padding: 26px 20px; }
+      header.hero { padding: 48px 18px 42px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <span class="badge-top">淡江大學經濟學系｜產業分析實作</span>
+      <h1>頒獎典禮與活動組成果回顧</h1>
+      <p class="subtitle">恭喜本學期獲獎專題小組，並誠摯感謝活動組歷時近三個月的用心籌備與執行，也感謝師長與助教的全程陪伴。</p>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Section 1: Award Winners -->
+    <section id="awards">
+      <div class="section-header">
+        <span class="num">01</span>
+        <h2>🎉 恭喜獲獎專題小組</h2>
+      </div>
+      <div class="awards-grid">
+        <div class="award-card rank-1">
+          <div>
+            <span class="rank-tag">🥇 第一名</span>
+            <h3>第四組</h3>
+            <p class="topic">多重負債與個人信用風險：不同授信核貸組合下的財務脆弱性分析</p>
+          </div>
+          <div class="members">
+            全員到齊領獎，表現亮眼！恭喜第四組同學。
+          </div>
+        </div>
+
+        <div class="award-card rank-2">
+          <div>
+            <span class="rank-tag">🥈 第二名</span>
+            <h3>第五組</h3>
+            <p class="topic">美台利差與資金傳導機制實證研究</p>
+          </div>
+          <div class="members">
+            全員到齊領獎，實證分析紮實！恭喜第五組同學。
+          </div>
+        </div>
+
+        <div class="award-card rank-3">
+          <div>
+            <span class="rank-tag">🥉 第三名（獲獎小組）</span>
+            <h3>第九組</h3>
+            <p class="topic">有能力獨立是否更幸福？經濟條件與成年子女和父母同住之幸福感探討</p>
+          </div>
+          <div class="members">
+            恭喜第九組同學！由史老師代為頒發獎狀與獎金（陳玉瑩、陳英琪、周玉琪、林晨之、謝婉明等組員）。
+          </div>
+        </div>
+      </div>
+      <p style="margin-top: 18px; font-size: 0.92rem; color: var(--muted); text-align: right;">
+        ※ 特別感謝怡林助教從頭到尾的陪伴與協助！
+      </p>
+    </section>
+
+    <!-- Section 2: Teacher's Key Takeaways -->
+    <section id="teacher-notes">
+      <div class="section-header">
+        <span class="num">02</span>
+        <h2>🎓 課堂重點與下週報告提醒</h2>
+      </div>
+
+      <div class="quote-box">
+        「<strong>AI 時代的評量沒有辦法只靠文字，一定要靠你親自來跟大家說明。</strong><br />
+        親自說明也不是朗讀 AI 產出的資料，而是要看著大家、講出你有情感的話。我們面對的是人，不是 AI。<strong>不要把決定權與自主權交給 AI，要把自己做的東西放到心裡面，培養真正的問題意識。</strong>」
+      </div>
+
+      <div class="action-list">
+        <div class="action-item">
+          <h4>1. 檢視評審回饋與互評</h4>
+          <p>活動當天的評審意見與相關回饋已整理上傳至 <strong>iClass</strong>，請各組務必詳閱並對照昨日同學互評結果進行檢討。</p>
+        </div>
+        <div class="action-item">
+          <h4>2. 本週優化與修改報告</h4>
+          <p>這週請各組依據評審意見確實修改與優化專題內容，釐清研究邏輯與核心問題意識，而非僅依賴 AI 產出文字。</p>
+        </div>
+        <div class="action-item">
+          <h4>3. 下週現場最終發表</h4>
+          <p>本週因故採影片播放替代，<strong>下週為最後一次上課</strong>，將由老師親自進行現場簡報檢視。請脫離照稿唸讀，展現屬於自己的表達與專業。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Organizing Team -->
+    <section id="event-team">
+      <div class="section-header">
+        <span class="num">03</span>
+        <h2>👏 感謝活動組的規劃與籌備</h2>
+      </div>
+      <p style="margin-bottom: 20px; color: #374151;">
+        籌備期橫跨 <strong>9 月 22 日至 12 月 15 日</strong>（將近整整三個月）。活動組克服時間協調不易的困難，透過夜間與假日會議一步步完成第一屆成果發表的規劃與 SOP 傳承，非常辛苦也令人感動！
+      </p>
+
+      <div class="team-grid">
+        <div class="team-card">
+          <div class="role">總召／全統籌</div>
+          <div class="name">呂晏瑜（總召） <span style="font-size:0.85rem;color:var(--muted);font-weight:400;">412540345</span></div>
+          <p>負責整體活動統籌、跨組溝通與各項進度整合。</p>
+        </div>
+        <div class="team-card">
+          <div class="role">行政與財務</div>
+          <div class="name">翁于晴 <span style="font-size:0.85rem;color:var(--muted);font-weight:400;">412540048</span></div>
+          <p>負責預算編列、作品分配表、簽到表製作等行政事務。</p>
+        </div>
+        <div class="team-card">
+          <div class="role">評審聯繫與接待</div>
+          <div class="name">楊詩語 <span style="font-size:0.85rem;color:var(--muted);font-weight:400;">412540212</span></div>
+          <p>負責六位評審的聯繫、正式邀請與活動當天接待服務。</p>
+        </div>
+        <div class="team-card">
+          <div class="role">動線規劃與影音</div>
+          <div class="name">吳佩蓉 <span style="font-size:0.85rem;color:var(--muted);font-weight:400;">412540311</span></div>
+          <p>負責現場動線與流程表規劃、場務協調及影片剪輯。</p>
+        </div>
+        <div class="team-card">
+          <div class="role">資料收集與進度追蹤</div>
+          <div class="name">陳昱庭 <span style="font-size:0.85rem;color:var(--muted);font-weight:400;">412540287</span></div>
+          <p>負責資料蒐集與追蹤每週各組進度表。</p>
+        </div>
+        <div class="team-card">
+          <div class="role">宣傳與視覺設計</div>
+          <div class="name">黃品淳 <span style="font-size:0.85rem;color:var(--muted);font-weight:400;">412540337</span></div>
+          <p>負責邀請函設計、海報設計等活動視覺與宣傳。</p>
+        </div>
+      </div>
+
+      <h3 style="font-size: 1.12rem; color: var(--accent); margin-bottom: 8px;">成果發表當天四大環節</h3>
+      <div class="timeline">
+        <div class="timeline-step">
+          <div class="step-label">環節 01</div>
+          <h4>開幕典禮與評審介紹</h4>
+          <p>系主任致詞並勉勵第一屆建立傳承與 SOP；介紹三位校外評審與大合照。</p>
+        </div>
+        <div class="timeline-step">
+          <div class="step-label">環節 02</div>
+          <h4>評審共識會議</h4>
+          <p>協調評分標準與當日發表流程，確保兩間教室評審順利進行。</p>
+        </div>
+        <div class="timeline-step">
+          <div class="step-label">環節 03</div>
+          <h4>兩間教室分組發表</h4>
+          <p>十組專題輪番上台呈現成果；現場與今日頒獎照片將於整理後提供同學。</p>
+        </div>
+        <div class="timeline-step">
+          <div class="step-label">環節 04</div>
+          <h4>校外評審總評與致謝</h4>
+          <p>三位校外評審貴賓進行講評回饋，並頒發感謝狀予評審及特別感謝怡林助教。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Team Reflections -->
+    <section id="reflections">
+      <div class="section-header">
+        <span class="num">04</span>
+        <h2>💬 活動組籌備心得分享</h2>
+      </div>
+      <div class="reflections">
+        <div class="reflection-item">
+          <div class="speaker">組員心得｜細節與團隊善後</div>
+          <p>原本以為只要把自己的事情做好就好，但在籌備過程中才發現辦一場活動需要考量許多不起眼卻關鍵的細節；沒有做好的地方需要組員互相支援與善後，非常感謝這次能累積難得的經驗。</p>
+        </div>
+        <div class="reflection-item">
+          <div class="speaker">陳昱庭｜從繁瑣到成就感</div>
+          <p>第一次參與辦活動，真正執行後才知道溝通與追蹤比想像中繁瑣得多。除了每週協調開會時間，當天也要隨時處理各種突發狀況。雖然辛苦，但看到活動順利落幕，心裡非常有成就感，也特別感謝總召的付出。</p>
+        </div>
+        <div class="reflection-item">
+          <div class="speaker">楊詩語｜能力成長與互助合作</div>
+          <p>在過程中學會更熟練使用 Excel 等工具，也累積了與老師、評審及同學溝通協調的實務經驗。每個人付出一點點，合起來就完成了一場專業的活動，非常感謝總召製作精美的簡報與流程表，也感謝老師與所有配合的同學。</p>
+        </div>
+        <div class="reflection-item">
+          <div class="speaker">場地與執行心得｜溝通與耐心</div>
+          <p>從前期規劃、場地佈置到當日執行，面對需要臨時調整的狀況，更加深刻體會到團隊合作與溝通的重要性。感謝總召細心且有耐心地處理每一個環節，也感謝老師耐心的指導。</p>
+        </div>
+        <div class="reflection-item">
+          <div class="speaker">總召感言｜從零到一的感動</div>
+          <p>謝謝組員們在開學初就達成共識、自願擔起活動組的任務。整個過程中最令人感動的不只是活動順利完成，而是看著大家一路從零開始，共同把成果發表一點一滴建立起來。</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    淡江大學經濟學系｜產業分析實作課程紀錄整理
+  </footer>
+
+</body>
+</html>
