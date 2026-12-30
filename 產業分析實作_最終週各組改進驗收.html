@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>115學年度 產業分析實作｜期末最終週：各組改進驗收與課程結語</title>
+  <style>
+    :root {
+      --bg: #f6f5f2;
+      --surface: #ffffff;
+      --surface-alt: #f0eee9;
+      --text: #1f2937;
+      --muted: #5b6472;
+      --accent: #1e3a5f;
+      --accent-light: #eaf0f7;
+      --border: #e2dfd7;
+      --ok-bg: #ecfdf5;
+      --ok-text: #065f46;
+      --ok-border: #a7f3d0;
+      --warn-bg: #fffbeb;
+      --warn-text: #92400e;
+      --warn-border: #fde68a;
+      --miss-bg: #fef2f2;
+      --miss-text: #991b1b;
+      --miss-border: #fecaca;
+      --info-bg: #eff6ff;
+      --info-text: #1e40af;
+      --info-border: #bfdbfe;
+      --radius: 14px;
+      --shadow: 0 6px 24px rgba(15, 23, 42, 0.05);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header.hero {
+      background: linear-gradient(135deg, #162b47 0%, #244775 100%);
+      color: #ffffff;
+      padding: 58px 24px 52px;
+      text-align: center;
+    }
+
+    .hero-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .badge-top {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      font-size: 0.9rem;
+      letter-spacing: 0.06em;
+      margin-bottom: 16px;
+    }
+
+    header.hero h1 {
+      font-size: clamp(1.8rem, 3.8vw, 2.55rem);
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    header.hero p.subtitle {
+      font-size: 1.05rem;
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    /* Quick Nav */
+    nav.quick-nav {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    }
+
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 10px 18px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      align-items: center;
+    }
+
+    .nav-inner a {
+      text-decoration: none;
+      color: var(--accent);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--accent-light);
+      white-space: nowrap;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .nav-inner a:hover {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 28px auto 64px;
+      padding: 0 20px;
+    }
+
+    section.card-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px 32px 36px;
+      margin-bottom: 26px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      border-bottom: 2px solid var(--surface-alt);
+      padding-bottom: 12px;
+      margin-bottom: 22px;
+    }
+
+    .section-header .num {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-light);
+      padding: 3px 10px;
+      border-radius: 6px;
+    }
+
+    .section-header h2 {
+      font-size: 1.4rem;
+      color: var(--accent);
+    }
+
+    /* Summary Table */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-alt);
+      color: var(--accent);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .pill.ok { background: var(--ok-bg); color: var(--ok-text); border-color: var(--ok-border); }
+    .pill.warn { background: var(--warn-bg); color: var(--warn-text); border-color: var(--warn-border); }
+    .pill.miss { background: var(--miss-bg); color: var(--miss-text); border-color: var(--miss-border); }
+    .pill.info { background: var(--info-bg); color: var(--info-text); border-color: var(--info-border); }
+
+    /* Group Cards */
+    .group-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px 24px 22px;
+      margin-bottom: 20px;
+      background: #fdfcfa;
+      scroll-margin-top: 72px;
+    }
+
+    .group-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px dashed var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+
+    .group-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .group-badge {
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 4px 12px;
+      border-radius: 8px;
+    }
+
+    .group-title h3 {
+      font-size: 1.15rem;
+      color: #111827;
+    }
+
+    .group-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .sub-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .sub-box h4 {
+      font-size: 0.9rem;
+      color: var(--accent);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sub-box p, .sub-box ul {
+      font-size: 0.9rem;
+      color: #374151;
+    }
+
+    .sub-box ul {
+      padding-left: 18px;
+    }
+
+    .sub-box li {
+      margin-bottom: 4px;
+    }
+
+    .comp-note {
+      margin-top: 12px;
+      padding: 10px 14px;
+      background: var(--surface-alt);
+      border-radius: 8px;
+      font-size: 0.88rem;
+      color: #374151;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Callout & Special Cards */
+    .callout {
+      background: var(--accent-light);
+      border-left: 5px solid var(--accent);
+      padding: 18px 22px;
+      border-radius: 0 12px 12px 0;
+      margin-bottom: 18px;
+      font-size: 0.98rem;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
+
+    .info-tile {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+    }
+
+    .info-tile h3 {
+      font-size: 1.03rem;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .info-tile p, .info-tile ul {
+      font-size: 0.9rem;
+      color: #374151;
+    }
+
+    .info-tile ul { padding-left: 18px; }
+
+    footer {
+      text-align: center;
+      padding: 24px 20px 44px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 640px) {
+      section.card-section { padding: 22px 18px; }
+      .group-card { padding: 18px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <span class="badge-top">淡江大學經濟學系｜產業分析實作｜最後一週課堂紀錄</span>
+      <h1>成果展後各組改進驗收總覽</h1>
+      <p class="subtitle">依報告順序完整記錄 10 組專題（第 4、6、10、12、11、8、9、1、2、5 組）針對評審意見之修正情況、老師講評、競賽進度與課程結語。</p>
+    </div>
+  </header>
+
+  <nav class="quick-nav">
+    <div class="nav-inner">
+      <a href="#overview">總覽表</a>
+      <a href="#g4">第 4 組</a>
+      <a href="#g6">第 6 組</a>
+      <a href="#g10">第 10 組</a>
+      <a href="#g12">第 12 組</a>
+      <a href="#g11">第 11 組</a>
+      <a href="#g8">第 8 組</a>
+      <a href="#g9">第 9 組</a>
+      <a href="#g1">第 1 組</a>
+      <a href="#g2">第 2 組</a>
+      <a href="#g5">第 5 組</a>
+      <a href="#event-team">活動組專刊與影片</a>
+      <a href="#closing">成績與結語</a>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- Section 1: Overview Table -->
+    <section id="overview" class="card-section">
+      <div class="section-header">
+        <span class="num">01</span>
+        <h2>各組改進驗收與競賽進度總覽</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>順序</th>
+              <th>組別</th>
+              <th>專題主題（摘要）</th>
+              <th>改進驗收狀態</th>
+              <th>競賽進度</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td><strong>第 4 組</strong></td>
+              <td>多重負債與個人信用風險</td>
+              <td><span class="pill ok">大幅修正到位</span></td>
+              <td>1 月待通知報告</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td><strong>第 6 組</strong></td>
+              <td>經常性薪資與 CPI 迴歸分析</td>
+              <td><span class="pill warn">尚需修正 R² 異常</span></td>
+              <td>錯過截止（可惜放棄）</td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td><strong>第 10 組</strong></td>
+              <td>國際事件、油價傳導與政策吸收</td>
+              <td><span class="pill warn">僅口頭補充／模型未改</span></td>
+              <td>中原賽已結束（未投）</td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td><strong>第 12 組</strong></td>
+              <td>同儕支持、課程資訊與數位表現</td>
+              <td><span class="pill ok">新增變數／R² 提升</span></td>
+              <td>中研院賽進行中</td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td><strong>第 11 組</strong></td>
+              <td>中油 vs. 台塑化財報與政策吸收比較</td>
+              <td><span class="pill ok">補齊 2019–2026 財報</span></td>
+              <td>中原賽已結束（另覓中）</td>
+            </tr>
+            <tr>
+              <td>6</td>
+              <td><strong>第 8 組</strong></td>
+              <td>國內住宿價格與國人出境人次</td>
+              <td><span class="pill warn">新增落後期／資料待補</span></td>
+              <td>金融競賽進行中</td>
+            </tr>
+            <tr>
+              <td>7</td>
+              <td><strong>第 9 組</strong></td>
+              <td>經濟條件與成年子女同住幸福感</td>
+              <td><span class="pill ok">重新篩選樣本／細分變數</span></td>
+              <td>中研院賽準備中</td>
+            </tr>
+            <tr>
+              <td>8</td>
+              <td><strong>第 1 組</strong></td>
+              <td>家戶經常性消費行為分析</td>
+              <td><span class="pill ok">已改題目並補 HHI</span></td>
+              <td>已過期（另找獎金獵人）</td>
+            </tr>
+            <tr>
+              <td>9</td>
+              <td><strong>第 2 組</strong></td>
+              <td>外送專法對工時與成本之影響</td>
+              <td><span class="pill warn">補工時迴歸／事故資料缺</span></td>
+              <td>永豐賽未趕上（另找）</td>
+            </tr>
+            <tr>
+              <td>10</td>
+              <td><strong>第 5 組</strong></td>
+              <td>美台利差與資金傳導機制</td>
+              <td><span class="pill ok">修正利差定義與顯著性</span></td>
+              <td>發現永豐賽 3/3 截止！</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 2: Detailed Verification by Presentation Order -->
+    <section id="details" class="card-section">
+      <div class="section-header">
+        <span class="num">02</span>
+        <h2>各組驗收詳細紀錄（依報告順序）</h2>
+      </div>
+
+      <!-- Group 4 -->
+      <article id="g4" class="group-card">
+        <div class="group-top">
+          <div class="group-title">
+            <span class="group-badge">順序 1｜第 4 組</span>
+            <h3>多重負債與個人信用風險：不同授信核貸組合下的財務脆弱性分析</h3>
+          </div>
+          <span class="pill ok">大幅修正到位</span>
+        </div>
+        <div class="group-grid">
+          <div class="sub-box">
+            <h4>📌 已完成之修改</h4>
+            <ul>
+              <li>補上聯徵信用評分量尺註解：<strong>200–800 分</strong>（係數為原始分數增減，非百分比）。</li>
+              <li>措辭趨於謹慎：將跨市場差異修正為「跨市場聯動跡象」，註明無法直接證明個別借款人排擠效果。</li>
+              <li>穩健性檢驗（第 12 頁）：改採不共用分子之負擔月增率、年增率及 MA12 平滑月薪，達 1% 顯著，回應機械性相關疑慮。</li>
+              <li>第 15 頁補上實務換算：升息一碼（0.25%），信貸違約率估上升約 <strong>0.33 個百分點</strong>，房貸僅 <strong>0.01 個百分點</strong>。</li>
+              <li>商業銀行建議門檻改採全體顯著樣本（<strong>7.52 與 17.60 倍月薪</strong>），並補上自營業者真實所得落差與貸款年限（10 年 vs. 30 年）之資料限制。</li>
+            </ul>
+          </div>
+          <div class="sub-box">
+            <h4>🧑‍🏫 老師講評與後續行動</h4>
+            <ul>
+              <li>肯定修正誠意與穩健性處理；提醒<strong>不要只直接改在投影片上，應另做一份 Word 回覆表</strong>逐條對應評審（如廖老師）的意見。</li>
+              <li>受限於資料結構，真正的突破在於倍數門檻與限制說明之完善。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="comp-note">
+          <span><strong>競賽狀態：</strong>預計 1 月份等候通知進行報告</span>
+          <span><strong>待辦：</strong>撰寫獨立 Word 檔之「評審意見回覆報告」寄予評審</span>
+        </div>
+      </article>
+
+      <!-- Group 6 -->
+      <article id="g6" class="group-card">
+        <div class="group-top">
+          <div class="group-title">
+            <span class="group-badge">順序 2｜第 6 組</span>
+            <h3>經常性薪資與 CPI 迴歸分析</h3>
+          </div>
+          <span class="pill warn">尚需修正 R² 異常</span>
+        </div>
+        <div class="group-grid">
+          <div class="sub-box">
+            <h4>📌 報告之修改</h4>
+            <ul>
+              <li>回應「實質薪資與 CPI 高度相關」問題，將模型一之實質薪資改為<strong>名目經常性薪資月成長率</strong>（取對數差分）。</li>
+              <li>資料來源為薪情平台／主計處（平均月薪約 43,125 元，範圍 38,000–47,000 元，疑僅抓到服務業）。</li>
+            </ul>
+          </div>
+          <div class="sub-box">
+            <h4>🧑‍🏫 老師講評與後續行動</h4>
+            <ul>
+              <li>點出僅改模型一，<strong>模型二至四的 R² 仍高達 0.99（異常高）</strong>，尚未真正解決評審指出的共線／虛假迴歸疑慮。</li>
+              <li>模型一新結果之 R² 為 0.254，需確實區分「圖不一樣」與「迴歸係數顯著性及解釋力」。</li>
+              <li>要求回去務必將評審意見逐一列出，並清楚寫明修正對照表。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="comp-note">
+          <span><strong>競賽狀態：</strong>永豐／聯徵中心相關賽事（未及簽署指導老師同意書，已過截止期）</span>
+          <span><strong>提醒：</strong>建議補齊評審意見回覆文件</span>
+        </div>
+      </article>
+
+      <!-- Group 10 -->
+      <article id="g10" class="group-card">
+        <div class="group-top">
+          <div class="group-title">
+            <span class="group-badge">順序 3｜第 10 組</span>
+            <h3>國際事件、油價傳導與政策吸收效果</h3>
+          </div>
+          <span class="pill warn">僅口頭補充／模型未改</span>
+        </div>
+        <div class="group-grid">
+          <div class="sub-box">
+            <h4>📌 回應評審意見</h4>
+            <ul>
+              <li>口頭補充中油每週依據 <strong>7D3B</strong>（70% 杜拜、30% 布蘭特原油）及亞鄰最低價調整公式（投影片尚未補上）。</li>
+              <li>說明三大事件虛擬變數期間：COVID-19（2020/1–7）、俄烏戰爭（2022/2–8）、中東事件（2026/2–8）。</li>
+              <li>解釋交通類 CPI 在第 3–5 個月出現負向脈衝反應可能與平穩措施及大眾運輸價格管制有關。</li>
+            </ul>
+          </div>
+          <div class="sub-box">
+            <h4>🧑‍🏫 老師講評與後續行動</h4>
+            <ul>
+              <li>模型與虛擬變數期間並未實際修改。指出<strong>俄烏戰爭至今仍在進行，主觀設定於當年 8 月結束缺乏依據</strong>，COVID-19 期間亦然。</li>
+              <li>脈衝反應「先漲後跌」目前只是自行編故事，建議透過 <strong>AIC / BIC 準則重新挑選最適落後期</strong>（而非僅主觀取 1 個月），再檢視衝擊反應結果。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="comp-note">
+          <span><strong>競賽狀態：</strong>中原大學相關競賽已結束（放棄參與，相當可惜）</span>
+          <span><strong>待辦：</strong>補上 7D3B 公式並以 AIC/BIC 測試落後期</span>
+        </div>
+      </article>
+
+      <!-- Group 12 -->
+      <article id="g12" class="group-card">
+        <div class="group-top">
+          <div class="group-title">
+            <span class="group-badge">順序 4｜第 12 組</span>
+            <h3>同儕支持、學校資訊課程與數位表現影響</h3>
+          </div>
+          <span class="pill ok">新增變數／R² 提升</span>
+        </div>
+        <div class="group-grid">
+          <div class="sub-box">
+            <h4>📌 已完成之修改</h4>
+            <ul>
+              <li>依評審建議新增變數：<strong>同儕支持</strong>（1–4 分，平均 3.08）、<strong>班級互助</strong>（平均 3.07）及<strong>資訊課程涵蓋主題數</strong>（0–7 分，標準差 2.46）。</li>
+              <li>模型整體解釋力 <strong>R² 提升至約 0.15</strong>，家庭因素仍維持顯著，且同儕支持成為顯著且影響極大的關鍵變數。</li>
+            </ul>
+          </div>
+          <div class="sub-box">
+            <h4>🧑‍🏫 老師講評與後續行動</h4>
+            <ul>
+              <li>肯定找到具影響力的新變數並提升模型解釋力。</li>
+              <li>提醒投影片需補齊新增變數之敘述統計表（目前僅口頭報告）與最新迴歸結果。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="comp-note">
+          <span><strong>競賽狀態：</strong>中研院相關競賽（預計二月，進行中）</span>
+          <span><strong>提醒：</strong>需主動提醒老師簽署指導同意書，並將評審意見回覆附於書面報告後</span>
+        </div>
+      </article>
+
+      <!-- Group 11 -->
+      <article id="g11" class="group-card">
+        <div class="group-top">
+          <div class="group-title">
+            <span class="group-badge">順序 5｜第 11 組</span>
+            <h3>中油 vs. 台塑化財報分析與政策吸收成本比較</h3>
+          </div>
+          <span class="pill ok">補齊 2019–2026 財報</span>
+        </div>
+        <div class="group-grid">
+          <div class="sub-box">
+            <h4>📌 已完成之修改</h4>
+            <ul>
+              <li>刪除無實證分析支撐之採購與庫存管理建議，聚焦「配合政策成本 vs. 本業獲利分開揭露」。</li>
+              <li>補查 <strong>2019–2025/2026 財報</strong>與立法院預算資料（中油累計吸收約 5,545 億元，其中天然氣虧損約 2,400 多億、油品約 3,000 多億）。</li>
+              <li>釐清週資料（OLS + Newey-West）與年財報未混用；並比較外銷比重（中油約 20–30%、台塑化約 70%）。</li>
+            </ul>
+          </div>
+          <div class="sub-box">
+            <h4>🧑‍🏫 老師講評與後續行動</h4>
+            <ul>
+              <li>提供極具價值的進階思路：<strong>以「亞鄰最低價／鄰近國家油價」作為沒有平穩機制的對照組</strong>，精算內外銷比例差異所造成的價差虧損結構。</li>
+              <li>建議聚焦疫情（2019）、俄烏戰爭（2022）至近期等關鍵年份的半年報與內外銷變化。</li>
+              <li>核對天然氣佔比（70% vs. 78%）之計算基礎。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="comp-note">
+          <span><strong>競賽狀態：</strong>中原大學競賽已結束，可再搜尋其他合適賽事</span>
+          <span><strong>待辦：</strong>於書面報告後附上評審意見與回覆</span>
+        </div>
+      </article>
+
+      <!-- Group 8 -->
+      <article id="g8" class="group-card">
+        <div class="group-top">
+          <div class="group-title">
+            <span class="group-badge">順序 6｜第 8 組</span>
+            <h3>國內住宿價格與國人出境人次之替代關係</h3>
+          </div>
+          <span class="pill warn">新增落後期／資料待補</span>
+        </div>
+        <div class="group-grid">
+          <div class="sub-box">
+            <h4>📌 已完成之修改</h4>
+            <ul>
+              <li>新增<strong>落後一至四期</strong>變數：當期國內住宿價格上漲 1%，當期出境人次增加約 <strong>3.63%</strong>（<em>p</em> = 0.002，顯著）；落後一期增加約 1.37%（<em>p</em> = 0.16，不顯著）。</li>
+              <li>補充研究限制：目前使用新台幣名目有效匯率（無法單獨分離日圓）、尚未納入台股財富效果與機票價格，亦缺乏國外住宿價格資料。</li>
+            </ul>
+          </div>
+          <div class="sub-box">
+            <h4>🧑‍🏫 老師講評與後續行動</h4>
+            <ul>
+              <li>肯定當期顯著、落後一期不顯著顯示出境替代效果相當即時。</li>
+              <li>針對「國內旅遊無月資料」之說法，建議<strong>改查各縣市主要旅宿訂房率、住宿登記人數</strong>等替代指標，並可嘗試納入台灣加權股價指數作為財富效果解釋變數。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="comp-note">
+          <span><strong>競賽狀態：</strong>金融相關競賽進行中</span>
+          <span><strong>提醒：</strong>需簽署指導老師同意書時請主動聯繫老師</span>
+        </div>
+      </article>
+
+      <!-- Group 9 -->
+      <article id="g9" class="group-card">
+        <div class="group-top">
+          <div class="group-title">
+            <span class="group-badge">順序 7｜第 9 組</span>
+            <h3>有能力獨立是否更幸福？經濟條件與成年子女同住幸福感探討</h3>
+          </div>
+          <span class="pill ok">重新篩選樣本／細分變數</span>
+        </div>
+        <div class="group-grid">
+          <div class="sub-box">
+            <h4>📌 已完成之修改</h4>
+            <ul>
+              <li>依評審意見重新篩選樣本：<strong>排除父母任一方過世者</strong>，保留雙親健在樣本 <strong>3,089 筆</strong>（原 4,375 筆），去除被動同住／獨居的干擾。</li>
+              <li>居住形態由二元改為多元三分法（雙親同住／單親同住／獨居或與他人同住）；工作與婚姻狀態亦細分。</li>
+              <li>交互作用項先進行<strong>中心化處理</strong>以降低共線性；新結果顯示個人月收入高較不傾向與雙親同住，但真正支撐幸福感的是<strong>家庭年總收入</strong>。</li>
+            </ul>
+          </div>
+          <div class="sub-box">
+            <h4>🧑‍🏫 老師講評與後續行動</h4>
+            <ul>
+              <li><strong>關鍵技術提醒：類別變數不應直接編碼為 1, 2, 3</strong>（會隱含大小順序關係），應確認改用 0/1 虛擬變數（Dummy variables）處理。</li>
+              <li>補上新編碼變數的敘述統計表。</li>
+              <li>老師高度肯定本研究潛力：<strong>「蠻有潛力的，說不定會得獎，加油！」</strong></li>
+            </ul>
+          </div>
+        </div>
+        <div class="comp-note">
+          <span><strong>競賽狀態：</strong>中研院競賽準備中（高度看好）</span>
+          <span><strong>待辦：</strong>確認 0/1 編碼、補敘述統計並附意見回覆表</span>
+        </div>
+      </article>
+
+      <!-- Group 1 -->
+      <article id="g1" class="group-card">
+        <div class="group-top">
+          <div class="group-title">
+            <span class="group-badge">順序 8｜第 1 組</span>
+            <h3>家戶經常性消費行為與市場結構分析</h3>
+          </div>
+          <span class="pill ok">已改題目並補 HHI</span>
+        </div>
+        <div class="group-grid">
+          <div class="sub-box">
+            <h4>📌 已完成之修改</h4>
+            <ul>
+              <li><strong>已修改題目</strong>：將原本偏純電商之題目修正為「家戶經常性消費行為」，直接切合資料定義與變數。</li>
+              <li>補上市場集中度指標：<strong>HHI = 2,549</strong>（大於 1,800，屬高度集中市場），並輔以 CR3 與免運補貼結構說明。</li>
+              <li>解釋僅對交互項與平方項做中心化（降低共線性）、六都物流與生活成本差異，以及月收多 5 萬約增加 4,100 元經常性消費。</li>
+            </ul>
+          </div>
+          <div class="sub-box">
+            <h4>🧑‍🏫 老師講評與後續行動</h4>
+            <ul>
+              <li>肯定改題目直接化解了評審第一個核心質疑，方向正確。</li>
+              <li>鼓勵組員上「<strong>獎金獵人</strong>」平台搜尋 1–2 月尚可報名的專題競賽，別浪費一學期的努力。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="comp-note">
+          <span><strong>競賽狀態：</strong>原訂賽事已過期，建議搜尋「獎金獵人」</span>
+          <span><strong>關鍵修正：</strong>題目與 HHI 已到位</span>
+        </div>
+      </article>
+
+      <!-- Group 2 -->
+      <article id="g2" class="group-card">
+        <div class="group-top">
+          <div class="group-title">
+            <span class="group-badge">順序 9｜第 2 組</span>
+            <h3>外送專法管制對工時、成本與事故率之影響</h3>
+          </div>
+          <span class="pill warn">補工時迴歸／事故資料缺</span>
+        </div>
+        <div class="group-grid">
+          <div class="sub-box">
+            <h4>📌 已完成之修改</h4>
+            <ul>
+              <li>新增「工時與進行成本」迴歸分析：管制後工時由約 9 小時減少約 <strong>3 小時</strong>（達 10% 顯著水準），成本隨之下降。</li>
+              <li>嘗試補足事故率資料但缺乏總單量（組內樣本事故率為 0）。</li>
+            </ul>
+          </div>
+          <div class="sub-box">
+            <h4>🧑‍🏫 老師講評與後續行動</h4>
+            <ul>
+              <li>建議改從 <strong>Uber / foodpanda 財報或區域營運數據</strong>尋找替代指標。</li>
+              <li>修正資料筆數標示（先前誤寫 36 筆），並清楚條列評審問題及「改或不改的原因」。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="comp-note">
+          <span><strong>競賽狀態：</strong>永豐賽事題目不符／時間不及，建議上「獎金獵人」另覓賽事</span>
+          <span><strong>加分提醒：</strong>送成績前完成參賽皆可加分</span>
+        </div>
+      </article>
+
+      <!-- Group 5 -->
+      <article id="g5" class="group-card">
+        <div class="group-top">
+          <div class="group-title">
+            <span class="group-badge">順序 10｜第 5 組</span>
+            <h3>美台利差與資金傳導機制實證研究</h3>
+          </div>
+          <span class="pill ok">修正利差定義與顯著性</span>
+        </div>
+        <div class="group-grid">
+          <div class="sub-box">
+            <h4>📌 已完成之修改</h4>
+            <ul>
+              <li>修正利差定義：<strong>美台十年期公債利差</strong>（美 − 台）與<strong>政策利差</strong>（FOMC 目標利率上限 − 台灣重貼現率）。</li>
+              <li>數值微調後結論一致但更精準（例：利差衝擊 4.3 → 4.94；部分 p 值從 0.05 變 0.08）。</li>
+              <li>釐清外資賣超受基本面、市場情緒與產業輪動（如生技、航運、AI）影響，且外幣存款未能完全反映資金效率（已於報告說明）。</li>
+            </ul>
+          </div>
+          <div class="sub-box">
+            <h4>🧑‍🏫 老師講評與重要發現</h4>
+            <ul>
+              <li>肯定組員（柏林）對研究內容掌握度高、應對清晰。</li>
+              <li><strong>關鍵發現！</strong>課堂現場搜尋「獎金獵人」確認<strong>永豐金融相關競賽（第一名獎金 10 萬元、總獎金 63 萬元）實際報名收件截止日為 3 月 3 日</strong>，尚有充裕時間準備，提醒務必依照評分規準（創新性、完整性、市場可行性）調整投稿！</li>
+            </ul>
+          </div>
+        </div>
+        <div class="comp-note">
+          <span><strong>競賽狀態：</strong>永豐賽 <strong>3 月 3 日截止</strong>（快衝！）</span>
+          <span><strong>提醒：</strong>正式送件＋簽署同意書才算完成參賽加分</span>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- Section 3: Event Organizing Team & Magazine -->
+    <section id="event-team" class="card-section">
+      <div class="section-header">
+        <span class="num">03</span>
+        <h2>活動組紀念專刊、紀錄影片與致謝</h2>
+      </div>
+      <div class="info-grid">
+        <div class="info-tile">
+          <h3>📖 成果展紀念專刊（共 38 頁）</h3>
+          <ul>
+            <li>收錄目錄、活動介紹、各組研究動機與結論、現場照片及頒獎紀錄。</li>
+            <li>經現場表決尊重同學意願，<strong>不納入評審現場 Q&amp;A 與改善建議</strong>。</li>
+            <li>提供 PDF 檔；實體彩色雜誌印刷約 <strong>300–500 元／本</strong>，確認價格後由活動組調查訂購意願。</li>
+          </ul>
+        </div>
+        <div class="info-tile">
+          <h3>🎬 5 分鐘紀錄影片（剪映免費版）</h3>
+          <ul>
+            <li>由活動組（吳佩蓉與陳昱庭等）多視角拍攝並耗時約 6–7 小時獨立剪輯完成，品質超越上一屆。</li>
+            <li>後續規劃上傳至 YouTube，並將 <strong>QR Code 嵌入專刊</strong>中。</li>
+            <li>老師建議將專刊 PDF 與影片打包寄信致謝系主任與各位評審貴賓。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Grading & Closing Remarks -->
+    <section id="closing" class="card-section">
+      <div class="section-header">
+        <span class="num">04</span>
+        <h2>成績計算方式與老師期末結語</h2>
+      </div>
+
+      <div class="callout">
+        <strong>期末成績組成：</strong>報告成績 ＝ <strong>評審評分（80%）＋ 小組互評（20%）</strong>；再結合<strong>平常出席與課堂參與紀錄</strong>，並視實際完成投稿狀況給予<strong>競賽加分</strong>（須正式送件且經老師簽署同意書）。
+      </div>
+
+      <div class="info-grid">
+        <div class="info-tile">
+          <h3>🤖 AI 時代的生存與求職</h3>
+          <p>AI 方便卻容易讓人喪失能力（如戒不掉的習慣）。2023 年後企業更傾向「資深員工 ＋ AI 工具」取代多名新鮮人。唯有學會<strong>查核 AI 幻覺、用 AI 加值自己的專業能力</strong>，才能拿到職場入場券。</p>
+        </div>
+        <div class="info-tile">
+          <h3>🎓 升學、研究與國際視野</h3>
+          <p>不急著投入職場者，可考慮國內外研究所（國外碩士多為修課制）或研究機構。善用 <strong>Fulbright 傳承／傅爾布萊特獎學金</strong>與教育部公費補助，趁年輕多到世界各地看看不同教育文化與場域。</p>
+        </div>
+        <div class="info-tile">
+          <h3>✨ 祝大家新年快樂！</h3>
+          <p>願各位同學都能把一學期累積的實作能量帶往下一段旅程，生活順遂、平安喜樂。也別忘了多多把握 <strong>獎金獵人</strong> 上的大專生競賽機會！</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    淡江大學經濟學系｜115學年度 產業分析實作｜期末最終週驗收與課程總結
+  </footer>
+
+</body>
+</html>
